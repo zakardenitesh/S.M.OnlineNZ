@@ -72,10 +72,16 @@ input,select,textarea{width:100%;border:1px solid #d5d0c5;border-radius:11px;pad
   <div class="brand"><div class="brandMark">S</div><div id="homeBrand">SM.OnlineNZ</div></div>
   <div class="balance">₹ <span id="homeBalance">0.00</span> <span class="small">Wallet Balance</span></div>
   <div class="topactions">
-    <button class="action" onclick="openPage('rechargePage')"><span>⇩</span>Deposit</button>
-    <button class="action" onclick="openPage('withdrawalPage')"><span>⇧</span>Withdraw</button>
-    <button class="action" onclick="contactWhatsApp()"><span>☏</span>WhatsApp</button>
-  </div>
+  <button class="action" onclick="openFunds('deposit')">
+    <span>⇩</span>Deposit
+  </button>
+  <button class="action" onclick="openFunds('withdraw')">
+    <span>⇧</span>Withdraw
+  </button>
+  <button class="action" onclick="contactWhatsApp()">
+    <span>☏</span>WhatsApp
+  </button>
+</div>
   <h3 class="sectionTitle" style="text-align:left">Main Market — All 16 Markets</h3>
   <div id="marketGrid">Markets Loading...</div>
   <div class="btnrow"><button class="gray" onclick="logout()">Logout</button><button class="gold" onclick="openPage('page3');loadHistory()">Next → History</button></div>
@@ -109,8 +115,8 @@ input,select,textarea{width:100%;border:1px solid #d5d0c5;border-radius:11px;pad
 
 <section id="walletPage" class="page"><div class="container">
   <h2>Wallet & Funds</h2><div class="balance">Wallet Balance: ₹<span id="walletBalance">0.00</span></div>
-  <div class="panel"><h3>Recharge / Deposit</h3><img id="walletQR" class="scanner hidden" alt="Payment QR"><p id="walletWhatsapp" style="text-align:center;font-weight:bold"></p><label>Recharge Amount (minimum ₹200)</label><input id="rechargeAmount" type="number" min="200" placeholder="Amount ₹"><label>Transaction ID / UTR</label><input id="rechargeTxn" placeholder="UTR / Transaction ID"><button class="full gold" onclick="submitRecharge()">Submit Recharge Request</button><div id="rechargeMsg" class="msg"></div><div id="rechargeErr" class="err"></div></div>
-  <div class="panel"><h3>Withdrawal</h3><label>Amount ₹</label><input id="withdrawAmount" type="number" min="1" placeholder="Withdrawal Amount"><label>UPI ID</label><input id="withdrawUPI" placeholder="name@upi"><button class="full dark" onclick="submitWithdrawal()">Submit Withdrawal Request</button><div id="withdrawMsg" class="msg"></div><div id="withdrawErr" class="err"></div></div>
+<div class="panel" id="rechargePanel"><h3>Recharge / Deposit</h3><img id="walletQR" class="scanner hidden" alt="Payment QR"><p id="walletWhatsapp" style="text-align:center;font-weight:bold"></p><label>Recharge Amount (minimum ₹200)</label><input id="rechargeAmount" type="number" min="200" placeholder="Amount ₹"><label>Transaction ID / UTR</label><input id="rechargeTxn" placeholder="UTR / Transaction ID"><button class="full gold" onclick="submitRecharge()">Submit Recharge Request</button><div id="rechargeMsg" class="msg"></div><div id="rechargeErr" class="err"></div></div>
+<div class="panel" id="withdrawPanel"><h3>Withdrawal</h3><label>Amount ₹</label><input id="withdrawAmount" type="number" min="500" placeholder="Withdrawal Amount"><label>UPI ID</label><input id="withdrawUPI" placeholder="name@upi"><button class="full dark" onclick="submitWithdrawal()">Submit Withdrawal Request</button><div id="withdrawMsg" class="msg"></div><div id="withdrawErr" class="err"></div></div>
   <div class="panel"><h3>My Recent Requests</h3><div id="myRequests"></div></div>
   <div class="btnrow"><button class="gray" onclick="openPage('page2')">← Back</button><button class="gold" onclick="openPage('page3');loadHistory()">Next → History</button></div>
 </div></section>
@@ -152,6 +158,22 @@ function safeText(v){return String(v??"")}
 function money(v){return Number(v||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})}
 function failText(e){const m={"auth/email-already-in-use":"हा Username आधीच वापरात आहे.","auth/invalid-email":"Username चुकीचा आहे.","auth/weak-password":"Password किमान 6 अक्षरांचा ठेवा.","auth/invalid-credential":"Username/Email किंवा Password चुकीचा आहे.","auth/user-not-found":"Account सापडला नाही.","auth/wrong-password":"Password चुकीचा आहे.","permission-denied":"Firebase Rules मुळे परवानगी मिळाली नाही.","auth/operation-not-allowed":"Firebase Authentication मध्ये Email/Password चालू नाही."};return m[e?.code]||e?.message||"काहीतरी चूक झाली."}
 window.openPage=id=>{document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id)?.classList.add("active");if(id==="page2")renderMarkets();if(id==="walletPage"){loadWallet();loadMyRequests()}};
+window.openFunds=(type)=>{
+  openPage("walletPage");
+
+  setTimeout(()=>{
+    const target=type==="deposit"
+      ? $("rechargePanel")
+      : $("withdrawPanel");
+
+    if(target){
+      target.scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+      });
+    }
+  },150);
+};
 window.showAuth=which=>{["authLogin","authCreate","authAdmin"].forEach(id=>$(id).classList.add("hidden"));const map={login:"authLogin",create:"authCreate",admin:"authAdmin"};$(map[which]).classList.remove("hidden");clearMsg("loginMsg","loginErr","createMsg","createErr","adminMsg","adminErr")};
 window.hideAuth=()=>["authLogin","authCreate","authAdmin"].forEach(id=>$(id).classList.add("hidden"));
 window.createUser=async()=>{clearMsg("createMsg","createErr");const mobile=$("createMobile").value.trim(),username=$("createUsername").value.trim(),name=$("createName").value.trim(),password=$("createPassword").value,confirm=$("createConfirm").value;if(!mobile||!username||!name||!password||!confirm)return err("createErr","सर्व माहिती भरा.");if(!/^[a-zA-Z0-9_.-]{3,24}$/.test(username))return err("createErr","Username 3 ते 24 अक्षरे; English अक्षरे/अंक वापरा.");if(password.length<6)return err("createErr","Password किमान 6 अक्षरांचा असावा.");if(password!==confirm)return err("createErr","दोन्ही Password सारखे नाहीत.");const key=username.toLowerCase();try{const usernameRef=doc(db,"usernames",key),old=await getDoc(usernameRef);if(old.exists())return err("createErr","हा Username आधीच घेतलेला आहे.");const credential=await createUserWithEmailAndPassword(auth,usernameEmail(username),password);await setDoc(usernameRef,{uid:credential.user.uid,username:key,createdAt:serverTimestamp()});await setDoc(doc(db,"users",credential.user.uid),{uid:credential.user.uid,username:key,name,mobile,wallet:0,createdAt:serverTimestamp()},{merge:true});currentUser=credential.user;isAdmin=currentUser.uid===ADMIN_UID;await loadSettings();await loadWallet();msg("createMsg","Account तयार झाले. Login सुरू होत आहे.");setTimeout(()=>openPage("page2"),600)}catch(e){console.error(e);err("createErr",failText(e))}};
@@ -237,7 +259,7 @@ window.payCategory = async () => {
 
 async function loadWallet(){if(!currentUser)return;try{const s=await getDoc(doc(db,"users",currentUser.uid));const b=s.exists()?Number(s.data().wallet||0):0;["homeBalance","walletBalance","historyBalance"].forEach(id=>{if($(id))$(id).textContent=money(b)})}catch(e){console.error(e)}}
 window.submitRecharge=async()=>{clearMsg("rechargeMsg","rechargeErr");if(!currentUser)return err("rechargeErr","आधी Login करा.");const amount=Number($("rechargeAmount").value),txn=$("rechargeTxn").value.trim();if(amount<200)return err("rechargeErr","किमान Recharge ₹200 आहे.");if(!txn)return err("rechargeErr","Transaction ID / UTR भरा.");try{const u=await getDoc(doc(db,"users",currentUser.uid));await addDoc(collection(db,"walletRequests"),{userId:currentUser.uid,username:u.exists()?u.data().username:"",userName:u.exists()?u.data().name:"",userEmail:currentUser.email||"",amount,transactionId:txn,status:"Pending",type:"Recharge",createdAt:serverTimestamp()});msg("rechargeMsg","Recharge Request पाठवली. Admin approval नंतर Wallet मध्ये रक्कम जमा होईल.");$("rechargeAmount").value="";$("rechargeTxn").value="";await loadMyRequests()}catch(e){console.error(e);err("rechargeErr",failText(e))}};
-window.submitWithdrawal=async()=>{clearMsg("withdrawMsg","withdrawErr");if(!currentUser)return err("withdrawErr","आधी Login करा.");const amount=Number($("withdrawAmount").value),upi=$("withdrawUPI").value.trim();if(!Number.isFinite(amount)||amount<=0)return err("withdrawErr","योग्य Amount भरा.");if(!upi)return err("withdrawErr","UPI ID भरा.");try{const u=await getDoc(doc(db,"users",currentUser.uid));await addDoc(collection(db,"walletRequests"),{userId:currentUser.uid,username:u.exists()?u.data().username:"",userName:u.exists()?u.data().name:"",userEmail:currentUser.email||"",amount,upiId:upi,status:"Pending",type:"Withdrawal",createdAt:serverTimestamp()});msg("withdrawMsg","Withdrawal Request Admin कडे पाठवली.");$("withdrawAmount").value="";$("withdrawUPI").value="";await loadMyRequests()}catch(e){console.error(e);err("withdrawErr",failText(e))}};
+window.submitWithdrawal=async()=>{clearMsg("withdrawMsg","withdrawErr");if(!currentUser)return err("withdrawErr","आधी Login करा.");const amount=Number($("withdrawAmount").value),upi=$("withdrawUPI").value.trim();if(!Number.isFinite(amount)||amount<500)return err("withdrawErr","किमान Withdrawal ₹500 आहे.");if(!upi)return err("withdrawErr","UPI ID भरा.");try{const u=await getDoc(doc(db,"users",currentUser.uid));await addDoc(collection(db,"walletRequests"),{userId:currentUser.uid,username:u.exists()?u.data().username:"",userName:u.exists()?u.data().name:"",userEmail:currentUser.email||"",amount,upiId:upi,status:"Pending",type:"Withdrawal",createdAt:serverTimestamp()});msg("withdrawMsg","Withdrawal Request Admin कडे पाठवली.");$("withdrawAmount").value="";$("withdrawUPI").value="";await loadMyRequests()}catch(e){console.error(e);err("withdrawErr",failText(e))}};
 async function loadMyRequests(){if(!currentUser)return;try{const s=await getDocs(query(collection(db,"walletRequests"),where("userId","==",currentUser.uid)));const box=$("myRequests");box.innerHTML="";if(s.empty){box.textContent="अजून Request नाही.";return}s.forEach(d=>{const x=d.data(),c=document.createElement("div");c.className="request";c.textContent=(x.type||"Recharge")+" ₹"+money(x.amount)+" — "+(x.status||"Pending")+(x.transactionId?" | UTR: "+x.transactionId:"");box.append(c)})}catch(e){$("myRequests").textContent=failText(e)}}
 window.loadHistory=async()=>{if(!currentUser)return;await loadWallet();const targets=[["payments","userPayments","Payment History"],["recharges","userRecharges","Recharge History"],["withdrawals","userWithdrawals","Withdrawal History"]];targets.forEach(([a,id])=>$(id).innerHTML="Loading...");try{const [ps,rs]=await Promise.all([getDocs(query(collection(db,"payments"),where("userId","==",currentUser.uid))),getDocs(query(collection(db,"walletRequests"),where("userId","==",currentUser.uid)))]);const paymentBox=$("userPayments"),catBox=$("userCategoryHistory");paymentBox.innerHTML="";catBox.innerHTML="";if(ps.empty){paymentBox.textContent="अजून Payment नाही.";catBox.textContent="अजून Category निवडलेली नाही."}ps.forEach(d=>{const x=d.data(),c=document.createElement("div");c.className="request";c.textContent=(x.marketName||"Market")+" / Page "+(x.page||"")+" / "+(x.itemName||"")+" — ₹"+money(x.amount)+" — "+(x.status||"");paymentBox.append(c);catBox.append(c.cloneNode(true))});const recharge=$("userRecharges"),withdraw=$("userWithdrawals");recharge.innerHTML="";withdraw.innerHTML="";let nr=0,nw=0;rs.forEach(d=>{const x=d.data(),c=document.createElement("div");c.className="request";c.textContent="₹"+money(x.amount)+" — "+(x.status||"Pending")+(x.transactionId?" | UTR: "+x.transactionId:"");if(x.type==="Withdrawal"){withdraw.append(c);nw++}else{recharge.append(c);nr++}});if(!nr)recharge.textContent="Recharge History नाही.";if(!nw)withdraw.textContent="Withdrawal History नाही."}catch(e){console.error(e)}};
 window.contactWhatsApp=async()=>{try{const s=await getDoc(doc(db,"settings","main"));const n=s.exists()?String(s.data().whatsapp||""):"";const digits=n.replace(/\D/g,"");if(digits)location.href="https://wa.me/"+digits;else alert("Admin ने WhatsApp Number सेट केलेला नाही.")}catch(e){alert("WhatsApp Number मिळाला नाही.")}};
