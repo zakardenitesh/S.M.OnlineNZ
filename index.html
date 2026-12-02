@@ -166,7 +166,75 @@ function marketIsVisible(i){return i>=1&&i<=MARKET_COUNT}
 function renderMarkets(){defaults();const box=$("marketGrid");if(!box)return;box.innerHTML="";for(let i=1;i<=MARKET_COUNT;i++){if(!marketIsVisible(i))continue;const card=document.createElement("div");card.className="market";const top=document.createElement("div");top.className="marketTop";const info=document.createElement("div");const name=document.createElement("div");name.className="marketName";name.textContent=marketNames[i];const val=document.createElement("div");val.className="marketValue";val.textContent=marketValues[i]||"—";const status=document.createElement("span");status.className="marketStatus open";status.textContent="● Open";info.append(name,val,status);const play=document.createElement("button");play.className="gold play";play.textContent="▶ Play";play.onclick=()=>openMarket(String(i));top.append(info,play);const bottom=document.createElement("div");bottom.className="marketBottom";bottom.innerHTML="<span>◷ Open: 09:00 AM</span><span>◷ Close: 11:00 PM</span>";card.append(top,bottom);box.append(card)}}
 window.openMarket=async id=>{selectedMarket=String(id);$("marketTitle").textContent=marketNames[id]||"Market";$("marketInfo").textContent=marketValues[id]||"";$("marketPages").innerHTML="";$("categoryPanel").classList.add("hidden");$("payPanel").classList.add("hidden");for(let p=1;p<=4;p++){const b=document.createElement("button");b.className="gold";b.textContent="Page "+p;b.onclick=()=>loadCategories(id,String(p));$("marketPages").append(b)}openPage("marketPage")};
 async function loadCategories(m,p){selectedMarket=String(m);selectedPage=String(p);$("categoryTitle").textContent=(marketNames[m]||"Market")+" — Page "+p;$("categoryPanel").classList.remove("hidden");$("categoryList").textContent="Loading...";$("payPanel").classList.add("hidden");try{let s=await getDoc(doc(db,"marketPages",m+"_page"+p));if(!s.exists())s=await getDoc(doc(db,"marketPages",m+"_open_page"+p));const data=s.exists()?s.data():{};const cats=Array.isArray(data.categories)?data.categories:[];$("categoryList").innerHTML="";if(!cats.length){$("categoryList").textContent="या Page मध्ये Category नाही.";return}cats.forEach(n=>{const b=document.createElement("button");b.className="category";const label=document.createElement("b");label.textContent=n;const pay=document.createElement("span");pay.className="tag";pay.textContent="Pay";b.append(label,pay);b.onclick=()=>{selectedCategory=String(n);$("selectedCategory").textContent=selectedCategory;$("payAmount").value="";clearMsg("payMsg","payErr");$("payPanel").classList.remove("hidden")};$("categoryList").append(b)})}catch(e){$("categoryList").textContent=failText(e)}}
-window.payCategory=async()=>{clearMsg("payMsg","payErr");if(!currentUser)return err("payErr","आधी User Login करा.");const amount=Number($("payAmount").value);if(!selectedCategory)return err("payErr","Category निवडा.");if(!Number.isFinite(amount)||amount<5)return err("payErr","कमीत कमी ₹5 भरा.");try{const uref=doc(db,"users",currentUser.uid),pref=doc(collection(db,"payments"));await runTransaction(db,async tx=>{const us=await tx.get(uref);if(!us.exists())throw new Error("User profile सापडला नाही.");const balance=Number(us.data().wallet||0);if(balance<amount)throw new Error("Wallet Balance कमी आहे.");tx.update(uref,{wallet:balance-amount,updatedAt:serverTimestamp()});tx.set(pref,{userId:currentUser.uid,username:us.data().username||"",userName:us.data().name||"",userEmail:currentUser.email||"",marketId:selectedMarket,marketName:marketNames[selectedMarket],page:selectedPage,itemName:selectedCategory,amount,status:"Paid",type:"MarketPay",createdAt:serverTimestamp()})});msg("payMsg","Payment झाले. ₹"+amount+" कट झाले.");await loadWallet()}catch(e){console.error(e);err("payErr",failText(e))}};
+
+window.payCategory = async () => {
+  clearMsg("payMsg", "payErr");
+
+  if (!currentUser)
+    return err("payErr", "आधी User Login करा.");
+
+  const amount = Number($("payAmount").value);
+
+  if (!selectedCategory)
+    return err("payErr", "Category निवडा.");
+
+  if (!Number.isFinite(amount) || amount < 5)
+    return err("payErr", "कमीत कमी ₹5 भरा.");
+
+  try {
+    const uref = doc(db, "users", currentUser.uid);
+    const pref = doc(collection(db, "payments"));
+
+    await runTransaction(db, async (tx) => {
+      const us = await tx.get(uref);
+
+      if (!us.exists())
+        throw new Error("User profile सापडला नाही.");
+
+      const userData = us.data();
+      const balance = Number(userData.wallet || 0);
+
+      if (balance < amount)
+        throw new Error("Wallet Balance कमी आहे.");
+
+      const newBalance = balance - amount;
+
+      tx.update(uref, {
+        wallet: newBalance,
+        updatedAt: serverTimestamp(),
+        lastPaymentId: pref.id
+      });
+
+      tx.set(pref, {
+        userId: currentUser.uid,
+        username: userData.username || "",
+        userName: userData.name || "",
+        userEmail: currentUser.email || "",
+        marketId: selectedMarket,
+        marketName: marketNames[selectedMarket] || "",
+        page: selectedPage,
+        itemName: selectedCategory,
+        amount: amount,
+        walletBefore: balance,
+        walletAfter: newBalance,
+        status: "Paid",
+        type: "MarketPay",
+        createdAt: serverTimestamp()
+      });
+    });
+
+    $("payAmount").value = "";
+    msg("payMsg", "Payment झाले. ₹" + amount +
+        " कट झाले. नवीन Wallet Balance अपडेट झाला.");
+    await loadWallet();
+
+  } catch (e) {
+    console.error("Category Payment Error:", e);
+    err("payErr", failText(e) +
+        " (Code: " + (e.code || "unknown") + ")");
+  }
+};
+
 async function loadWallet(){if(!currentUser)return;try{const s=await getDoc(doc(db,"users",currentUser.uid));const b=s.exists()?Number(s.data().wallet||0):0;["homeBalance","walletBalance","historyBalance"].forEach(id=>{if($(id))$(id).textContent=money(b)})}catch(e){console.error(e)}}
 window.submitRecharge=async()=>{clearMsg("rechargeMsg","rechargeErr");if(!currentUser)return err("rechargeErr","आधी Login करा.");const amount=Number($("rechargeAmount").value),txn=$("rechargeTxn").value.trim();if(amount<200)return err("rechargeErr","किमान Recharge ₹200 आहे.");if(!txn)return err("rechargeErr","Transaction ID / UTR भरा.");try{const u=await getDoc(doc(db,"users",currentUser.uid));await addDoc(collection(db,"walletRequests"),{userId:currentUser.uid,username:u.exists()?u.data().username:"",userName:u.exists()?u.data().name:"",userEmail:currentUser.email||"",amount,transactionId:txn,status:"Pending",type:"Recharge",createdAt:serverTimestamp()});msg("rechargeMsg","Recharge Request पाठवली. Admin approval नंतर Wallet मध्ये रक्कम जमा होईल.");$("rechargeAmount").value="";$("rechargeTxn").value="";await loadMyRequests()}catch(e){console.error(e);err("rechargeErr",failText(e))}};
 window.submitWithdrawal=async()=>{clearMsg("withdrawMsg","withdrawErr");if(!currentUser)return err("withdrawErr","आधी Login करा.");const amount=Number($("withdrawAmount").value),upi=$("withdrawUPI").value.trim();if(!Number.isFinite(amount)||amount<=0)return err("withdrawErr","योग्य Amount भरा.");if(!upi)return err("withdrawErr","UPI ID भरा.");try{const u=await getDoc(doc(db,"users",currentUser.uid));await addDoc(collection(db,"walletRequests"),{userId:currentUser.uid,username:u.exists()?u.data().username:"",userName:u.exists()?u.data().name:"",userEmail:currentUser.email||"",amount,upiId:upi,status:"Pending",type:"Withdrawal",createdAt:serverTimestamp()});msg("withdrawMsg","Withdrawal Request Admin कडे पाठवली.");$("withdrawAmount").value="";$("withdrawUPI").value="";await loadMyRequests()}catch(e){console.error(e);err("withdrawErr",failText(e))}};
@@ -187,4 +255,4 @@ async function processRequest(x,approve){if(!isAdmin)return;try{const req=doc(db
 window.loadAdminPayments=async()=>{if(!isAdmin)return;const box=$("adminPayments");box.textContent="Loading...";try{const s=await getDocs(collection(db,"payments"));box.innerHTML="";if(s.empty){box.textContent="Payment History नाही.";return}const arr=[];s.forEach(d=>arr.push(d.data()));arr.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));arr.forEach(x=>{const c=document.createElement("div");c.className="request";c.textContent="₹"+money(x.amount)+" | "+(x.userName||x.username||x.userEmail||x.userId||"")+" | "+(x.marketName||"")+" | "+(x.itemName||"")+" | "+(x.status||"");box.append(c)})}catch(e){box.textContent=failText(e)}};
 </script>
 </body>
-</html> 
+</html>  
