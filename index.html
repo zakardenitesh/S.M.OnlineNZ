@@ -3,281 +3,233 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SM.OnlineNZ</title>
-<link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#d6a500">
-<meta name="description" content="SM.OnlineNZ - Multilingual Demo Gaming Platform">
+<title>SM.OnlineNZ</title>
 <style>
-:root{--gold:#d6a500;--gold2:#f2d37b;--cream:#fff8e8;--ink:#171717;--muted:#777;--line:#ead9a9;--red:#d63c45;--green:#16845b}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--cream)}
-.page{display:none;min-height:100vh;padding:14px 13px 24px}.page.active{display:block}.container{max-width:720px;margin:auto}
-.brand{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0 18px;font-size:29px;font-weight:900;letter-spacing:-1px}.brandMark{width:58px;height:58px;border-radius:13px;background:linear-gradient(135deg,#c99100,#f4d36b);display:grid;place-items:center;font-size:37px;font-weight:900;color:#151515}
-.panel{background:#fff;border:1px solid #e6dfd0;border-radius:22px;padding:18px;margin:12px 0;box-shadow:0 3px 12px #8b6b1712}
-h1,h2,h3{text-align:center;margin:8px 0 16px}h1{font-size:29px}h2{font-size:24px}h3{font-size:19px}
-button{border:0;border-radius:13px;padding:14px 12px;font-size:16px;font-weight:700;cursor:pointer;min-height:46px}
-button:disabled{opacity:.45;cursor:not-allowed}.gold{background:linear-gradient(110deg,#c89500,#f0c951);color:#151515}.dark{background:#202020;color:#fff}.green{background:#14865d;color:white}.red{background:#b82d38;color:white}.gray{background:#e9e7e1;color:#555}.blue{background:#2479bd;color:white}
-.btnrow{display:flex;gap:8px;margin:8px 0}.btnrow>*{flex:1;min-width:0}.full{width:100%;margin:6px 0}
-input,select,textarea{width:100%;border:1px solid #d5d0c5;border-radius:11px;padding:13px 12px;font-size:16px;margin:5px 0;background:#fff;color:#222}label{font-weight:700;font-size:14px;display:block;margin-top:7px}
-.hidden{display:none!important}.msg{padding:11px;border-radius:10px;margin:8px 0;background:#e7f5e9;color:#166534;display:none;overflow-wrap:anywhere}.err{padding:11px;border-radius:10px;margin:8px 0;background:#ffebee;color:#a31520;display:none;overflow-wrap:anywhere}.small{font-size:13px;color:var(--muted);line-height:1.45}.balance{border-radius:16px;background:#fff0bf;border:1px solid #e2bd42;padding:14px;text-align:center;font-size:21px;font-weight:800;margin:12px 0}
-.topactions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:10px 0 17px}.action{background:#fff1c8;border:1px solid #f0dfa9;border-radius:15px;padding:13px 4px;text-align:center;font-weight:800}.action span{display:block;font-size:25px;margin-bottom:5px}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.tab{background:#fff;border:1px solid #ddd;color:#666;border-radius:30px}.tab.active{background:linear-gradient(110deg,#c89500,#f0c951);border-color:transparent;color:#171717}
-.market{background:#fff;border:1px solid #e4c6c6;border-radius:19px;margin:10px 0;overflow:hidden}.marketTop{padding:13px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.marketName{font-size:21px;font-weight:900;color:#b88b05;text-transform:uppercase}.marketValue{font-size:18px;font-weight:800;margin-top:5px;overflow-wrap:anywhere}.marketStatus{display:inline-block;background:#ffebee;color:#bd2431;padding:6px 10px;border-radius:22px;font-size:13px;font-weight:800;margin-top:7px}.marketStatus.open{background:#e2f8ee;color:#17865b}.play{min-width:95px}.marketBottom{border-top:1px solid #eee;padding:10px 13px;display:flex;justify-content:space-between;gap:8px;font-size:13px}
-.pagegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.category{background:#fff;border:1px solid #e3d6b5;border-radius:12px;padding:12px;text-align:left;margin:5px 0;width:100%;display:flex;justify-content:space-between;align-items:center}.category b{overflow-wrap:anywhere}.card{background:#fff;border:1px solid #e4dfd4;border-radius:14px;padding:12px;margin:9px 0;overflow-wrap:anywhere}.cardTitle{font-weight:800;color:#a87c00}.sectionTitle{font-size:17px;font-weight:900;margin:15px 0 7px}
-.bottomnav{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;background:#fff;border-top:1px solid #eadfc3;margin:15px -13px -24px;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}.bottomnav button{background:transparent;padding:8px 2px;font-size:12px;color:#555;min-height:55px}.bottomnav button span{display:block;font-size:23px;margin-bottom:3px}.bottomnav button.active{color:#9a7100}
-.adminSection{background:#fff;border:1px solid #e4dfd4;border-radius:16px;padding:14px;margin:12px 0}.row{display:flex;gap:7px;align-items:center;margin:7px 0}.row input{flex:1;min-width:0}.row button{padding:10px;font-size:13px}.request{background:#fffdf7;border:1px solid #e7dfcc;border-radius:12px;padding:12px;margin:9px 0}.request p{margin:5px 0;overflow-wrap:anywhere}.tag{display:inline-block;border-radius:20px;background:#f5e9bd;padding:4px 9px;font-size:12px;font-weight:800}
-.appPhoto{width:100%;max-height:170px;object-fit:contain;display:block;margin:8px auto}.scanner{width:100%;max-width:360px;max-height:360px;object-fit:contain;display:block;margin:10px auto}
-@media(min-width:600px){.page{padding:22px}.bottomnav{margin-left:-22px;margin-right:-22px}.marketTop{grid-template-columns:minmax(0,1fr) auto auto}.marketStatus{margin:0}}
+:root{--gold:#d6a500;--dark:#171717;--panel:#242424;--muted:#aaa;--blue:#1769d2;--red:#c62828;--green:#16834a}
+*{box-sizing:border-box}body{margin:0;background:#101010;color:#f7f7f7;font-family:Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#191919;border-bottom:1px solid #444;padding:13px 15px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:20px;font-weight:800;color:var(--gold)}.wrap{max-width:900px;margin:auto;padding:14px}
+.card{background:var(--panel);border:1px solid #393939;border-radius:13px;padding:14px;margin:12px 0}
+h2,h3{margin:5px 0 12px}input,select,textarea{width:100%;padding:12px;margin:6px 0 10px;border-radius:8px;border:1px solid #555;background:#151515;color:white;font-size:15px}
+button{border:0;border-radius:9px;padding:11px 14px;margin:4px 3px 4px 0;background:var(--gold);color:#171717;font-weight:700;font-size:14px;cursor:pointer}
+button.secondary{background:#444;color:white}button.blue{background:var(--blue);color:white}button.red{background:var(--red);color:white}button.green{background:var(--green);color:white}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.market{min-height:72px;background:#2b2b2b;border:1px solid #555;color:white;border-radius:12px;padding:16px 10px;font-weight:700}
+.market small{display:block;color:#bbb;margin-top:5px;font-weight:400}
+.hidden{display:none!important}.muted{color:var(--muted);font-size:13px}.gold{color:var(--gold)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.pill{display:inline-block;background:#3a310f;color:#ffe28a;border-radius:20px;padding:5px 10px;font-size:12px}
+.item{padding:12px;background:#191919;border:1px solid #444;border-radius:9px;margin:8px 0}
+.notice{background:#30280b;border:1px solid #806500;padding:10px;border-radius:9px;margin:8px 0}
+footer{text-align:center;color:#777;padding:20px;font-size:12px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
+<header><div class="brand">SM.OnlineNZ</div><div class="row" style="flex:0 1 auto"><span id="topUser" class="muted">Guest</span><button id="logoutBtn" class="secondary hidden" onclick="logout()">Logout</button></div></header>
+<div class="wrap">
+<section id="authView" class="card">
+<h2>स्वागत आहे / Welcome</h2>
+<div class="row"><button class="blue" onclick="showAuth('login')">Login</button><button class="secondary" onclick="showAuth('register')">नवीन खाते</button></div>
+<div id="loginBox"><h3>Login</h3><input id="loginEmail" type="email" placeholder="Email"><input id="loginPass" type="password" placeholder="Password"><button class="green" onclick="login()">Login करा</button></div>
+<div id="registerBox" class="hidden"><h3>नवीन खाते तयार करा</h3><input id="regName" placeholder="तुमचे नाव"><input id="regEmail" type="email" placeholder="Email"><input id="regPass" type="password" placeholder="Password (किमान 6 अक्षरे)"><button class="green" onclick="register()">खाते तयार करा</button></div>
+<p class="muted">ही आवृत्ती फक्त demo points वापरते. वास्तविक पैसे, रिचार्ज, पैसे काढणे किंवा पैशांवर खेळणे उपलब्ध नाही.</p>
+</section>
 
-<section id="page1" class="page active"><div class="container">
-  <div class="brand"><div class="brandMark">S</div><div id="brandName">SM.OnlineNZ</div></div>
-  <div class="panel">
-    <img id="appPhoto" class="appPhoto hidden" alt="App Photo">
-    <h1 id="landingTitle">SM.OnlineNZ</h1>
-    <p id="infoText" class="small" style="text-align:center"></p>
-    <button class="full gold" onclick="showAuth('login')">User Login</button>
-    <button class="full dark" onclick="showAuth('create')">User Create</button>
-    <button class="full gray" onclick="showAuth('admin')">Admin Login</button>
-    <div id="authLogin" class="panel hidden">
-      <h3>User Login</h3>
-      <label>Username</label><input id="loginUsername" autocomplete="username" placeholder="Username">
-      <label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password">
-      <button class="full gold" onclick="userLogin()">Login</button>
-      <button class="full gray" onclick="hideAuth()">Back</button>
-      <div id="loginMsg" class="msg"></div><div id="loginErr" class="err"></div>
-    </div>
-    <div id="authCreate" class="panel hidden">
-      <h3>User Create</h3>
-      <label>Mobile Number</label><input id="createMobile" inputmode="tel" placeholder="Mobile Number">
-      <label>Username</label><input id="createUsername" autocomplete="username" placeholder="Choose Username">
-      <label>Name</label><input id="createName" placeholder="Your Name">
-      <label>Password</label><input id="createPassword" type="password" autocomplete="new-password" placeholder="Password">
-      <label>Confirm Password</label><input id="createConfirm" type="password" autocomplete="new-password" placeholder="Confirm Password">
-      <p class="small">फोन OTP नाही. Mobile number फक्त नोंदणीसाठी सेव्ह होईल.</p>
-      <button class="full gold" onclick="createUser()">Create Account</button>
-      <button class="full gray" onclick="hideAuth()">Back</button>
-      <div id="createMsg" class="msg"></div><div id="createErr" class="err"></div>
-    </div>
-    <div id="authAdmin" class="panel hidden">
-      <h3>Admin Login</h3>
-      <label>Admin Email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Admin Email">
-      <label>Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Password">
-      <button class="full gold" onclick="adminLogin()">Admin Login</button>
-      <button class="full gray" onclick="hideAuth()">Back</button>
-      <div id="adminMsg" class="msg"></div><div id="adminErr" class="err"></div>
-    </div>
-  </div>
-</div></section>
-
-<section id="page2" class="page"><div class="container">
-  <div class="brand"><div class="brandMark">S</div><div id="homeBrand">SM.OnlineNZ</div></div>
-  <div class="balance">₹ <span id="homeBalance">0.00</span> <span class="small">Wallet Balance</span></div>
-  <div class="topactions">
-  <button class="action" onclick="openFunds('deposit')">
-    <span>⇩</span>Deposit
-  </button>
-  <button class="action" onclick="openFunds('withdraw')">
-    <span>⇧</span>Withdraw
-  </button>
-  <button class="action" onclick="contactWhatsApp()">
-    <span>☏</span>WhatsApp
-  </button>
+<section id="appView" class="hidden">
+<div class="card row"><div><div class="muted">नमस्कार</div><b id="welcomeName">User</b></div><div style="text-align:right"><div class="muted">Demo Points</div><b class="gold" id="balance">0</b></div></div>
+<div class="card">
+<div class="row"><h2 style="flex:1">Markets</h2><button class="blue" onclick="enableNotifications()">🔔 Notifications सुरू करा</button></div>
+<div id="announcementArea"></div><div id="marketGrid" class="grid"></div>
 </div>
-  <h3 class="sectionTitle" style="text-align:left">Main Market — All 16 Markets</h3>
-  <div id="marketGrid">Markets Loading...</div>
-  <div class="btnrow"><button class="gray" onclick="logout()">Logout</button><button class="gold" onclick="openPage('page3');loadHistory()">Next → History</button></div>
-  <div class="bottomnav">
-    <button onclick="openPage('page3');loadHistory()"><span>▤</span>My Bids</button>
-    <button onclick="openPage('page3');loadHistory()"><span>▣</span>Passbook</button>
-    <button class="active" onclick="openPage('page2')"><span>⌂</span>Home</button>
-    <button onclick="openPage('walletPage')"><span>▱</span>Funds</button>
-    <button onclick="contactWhatsApp()"><span>◯</span>Support</button>
-  </div>
-</div></section>
-
-<section id="page3" class="page"><div class="container">
-  <h2>History & Passbook</h2>
-  <div class="balance">Wallet: ₹<span id="historyBalance">0.00</span></div>
-  <div class="adminSection"><div class="sectionTitle">Market / Payment History</div><div id="userPayments">Login केल्यानंतर History दिसेल.</div></div>
-  <div class="adminSection"><div class="sectionTitle">Recharge History</div><div id="userRecharges"></div></div>
-  <div class="adminSection"><div class="sectionTitle">Withdrawal History</div><div id="userWithdrawals"></div></div>
-  <div class="adminSection"><div class="sectionTitle">Selected Categories History</div><div id="userCategoryHistory"></div></div>
-  <div class="adminSection"><h3>Password Restore</h3><p class="small">पासवर्ड विसरल्यास Admin शी संपर्क करा. सुरक्षिततेसाठी हा पेज थेट जुना पासवर्ड दाखवत नाही.</p><button class="full gold" onclick="contactWhatsApp()">Contact Support</button></div>
-  <div class="btnrow"><button class="gray" onclick="openPage('page2')">← Back</button><button class="gold" onclick="openPage('walletPage')">Next → Wallet</button></div>
-</div></section>
-
-<section id="marketPage" class="page"><div class="container">
-  <h2 id="marketTitle">Market</h2><p id="marketInfo" class="small" style="text-align:center"></p>
-  <div class="pagegrid" id="marketPages"></div>
-  <div id="categoryPanel" class="panel hidden"><h3 id="categoryTitle">Categories</h3><div id="categoryList"></div></div>
-  <div id="payPanel" class="panel hidden"><h3>Category Payment</h3><p>Selected: <b id="selectedCategory"></b></p><label>Amount (minimum ₹5)</label><input id="payAmount" type="number" min="5" placeholder="Amount ₹"><button class="full gold" onclick="payCategory()">Pay</button><div id="payMsg" class="msg"></div><div id="payErr" class="err"></div></div>
-  <div class="btnrow"><button class="gray" onclick="openPage('page2')">← Back</button><button class="gold" onclick="openPage('page3');loadHistory()">Next → History</button></div>
-</div></section>
-
-<section id="walletPage" class="page"><div class="container">
-  <h2>Wallet & Funds</h2><div class="balance">Wallet Balance: ₹<span id="walletBalance">0.00</span></div>
-<div class="panel" id="rechargePanel"><h3>Recharge / Deposit</h3><img id="walletQR" class="scanner hidden" alt="Payment QR"><p id="walletWhatsapp" style="text-align:center;font-weight:bold"></p><label>Recharge Amount (minimum ₹200)</label><input id="rechargeAmount" type="number" min="200" placeholder="Amount ₹"><label>Transaction ID / UTR</label><input id="rechargeTxn" placeholder="UTR / Transaction ID"><button class="full gold" onclick="submitRecharge()">Submit Recharge Request</button><div id="rechargeMsg" class="msg"></div><div id="rechargeErr" class="err"></div></div>
-<div class="panel" id="withdrawPanel"><h3>Withdrawal</h3><label>Amount ₹</label><input id="withdrawAmount" type="number" min="500" placeholder="Withdrawal Amount"><label>UPI ID</label><input id="withdrawUPI" placeholder="name@upi"><button class="full dark" onclick="submitWithdrawal()">Submit Withdrawal Request</button><div id="withdrawMsg" class="msg"></div><div id="withdrawErr" class="err"></div></div>
-  <div class="panel"><h3>My Recent Requests</h3><div id="myRequests"></div></div>
-  <div class="btnrow"><button class="gray" onclick="openPage('page2')">← Back</button><button class="gold" onclick="openPage('page3');loadHistory()">Next → History</button></div>
-</div></section>
-
-<section id="adminPanel" class="page"><div class="container">
-  <div class="brand"><div class="brandMark">S</div><div>Admin Panel</div></div>
-  <p class="small" style="text-align:center">Admin-only controls. Changes are saved to Firebase.</p>
-  <div class="adminSection"><h3>App Settings</h3><label>App Name</label><input id="setAppName" placeholder="SM.OnlineNZ"><button class="full gold" onclick="saveSetting('appName','setAppName')">Update App Name</button>
-    <label>App Photo</label><input id="setAppPhoto" type="file" accept="image/*"><button class="full gold" onclick="saveImageSetting('setAppPhoto','appPhoto')">Update App Photo</button>
-    <label>Information</label><textarea id="setInfo" rows="3" placeholder="App information"></textarea><button class="full gold" onclick="saveSetting('infoText','setInfo')">Update Information</button>
-    <label>WhatsApp Number</label><input id="setWhatsApp" placeholder="+91..."><button class="full gold" onclick="saveSetting('whatsapp','setWhatsApp')">Update WhatsApp</button>
-    <label>Payment QR Image</label><input id="setQR" type="file" accept="image/*"><button class="full gold" onclick="saveImageSetting('setQR','scannerPhoto')">Update QR Image</button>
-    <div id="settingsMsg" class="msg"></div><div id="settingsErr" class="err"></div>
-  </div>
-  <div class="adminSection"><h3>Market Management — 16 Markets</h3><div id="adminMarkets"></div><button class="full gold" onclick="saveAllMarketNames()">Save All Market Names</button><p class="small">प्रत्येक मार्केटसाठी नाव आणि नावाखाली दिसणारा मजकूर/नंबर सेव्ह करा.</p><div id="marketsMsg" class="msg"></div><div id="marketsErr" class="err"></div></div>
-  <div class="adminSection"><h3>Market Categories</h3><label>Market</label><select id="adminMarketSelect" onchange="renderAdminCategories()"></select><label>Page</label><select id="adminPageSelect" onchange="renderAdminCategories()"><option value="1">Page 1</option><option value="2">Page 2</option><option value="3">Page 3</option><option value="4">Page 4</option></select><div id="adminCategories"></div><button class="btnrow full gold" onclick="addAdminCategory()">+ Add Category</button><button class="full dark" onclick="saveAdminCategories()">Save Categories</button><div id="categoriesMsg" class="msg"></div><div id="categoriesErr" class="err"></div></div>
-  <div class="adminSection"><h3>Recharge Requests</h3><button class="full gold" onclick="loadAdminRequests()">Refresh Requests</button><div id="adminRechargeRequests"></div></div>
-  <div class="adminSection"><h3>Withdrawal Requests</h3><button class="full gold" onclick="loadAdminRequests()">Refresh Requests</button><div id="adminWithdrawalRequests"></div></div>
-  <div class="adminSection"><h3>All Payment History</h3><button class="full gold" onclick="loadAdminPayments()">Refresh Payments</button><div id="adminPayments"></div></div>
-  <div class="btnrow"><button class="gray" onclick="openPage('page2')">Back to App</button><button class="red" onclick="logout()">Admin Logout</button></div>
-</div></section>
+<div id="marketView" class="card hidden"><div class="row"><button class="secondary" onclick="backMarkets()">← मागे</button><h2 id="marketTitle" style="flex:1">Market</h2></div><div id="pageTabs" class="row"></div><div id="categoryList"></div></div>
+<div id="historyBox" class="card"><h3>माझा इतिहास</h3><div id="historyList" class="muted">अजून नोंद नाही.</div></div>
+<div id="adminBox" class="card hidden"><h2>Admin Panel</h2>
+<h3>Market नावे बदला</h3><div id="marketNameInputs"></div><button onclick="saveMarketNames()">Market नावे सेव्ह करा</button>
+<hr>
+<h3>चार Pages ची नावे बदला</h3><div id="pageNameInputs"></div><button onclick="savePageNames()">Page नावे सेव्ह करा</button>
+<hr>
+<h3>नवीन Category जोडा</h3><select id="catMarket"></select><select id="catPage"></select><input id="catTitle" placeholder="Category चे नाव"><input id="catCost" type="number" min="0" value="5" placeholder="Demo points किंमत"><button onclick="addCategory()">Category जोडा</button>
+<hr>
+<h3>Demo Points व्यवस्थापन</h3><input id="creditEmail" type="email" placeholder="वापरकर्त्याचा Email"><input id="creditAmount" type="number" min="1" placeholder="Points"><button class="green" onclick="addDemoPoints()">Demo points द्या</button>
+<hr>
+<h3>सर्वांसाठी सूचना</h3><input id="noticeTitle" placeholder="सूचनेचे शीर्षक"><textarea id="noticeBody" placeholder="सूचना लिहा"></textarea><button class="blue" onclick="publishNotice()">सूचना प्रकाशित करा</button>
+<p class="muted">टीप: येथे प्रकाशित सूचना ॲप उघडे असताना दिसतात. बंद ॲपमध्ये push notification पाठवण्यासाठी सुरक्षित server/backend आवश्यक आहे.</p>
+</div>
+</section>
+</div>
+<footer>SM.OnlineNZ · Demo version</footer>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
-import {getFirestore,doc,getDoc,setDoc,addDoc,collection,getDocs,query,where,serverTimestamp,runTransaction,updateDoc} from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+import {getFirestore,doc,getDoc,setDoc,addDoc,collection,getDocs,query,where,orderBy,limit,onSnapshot,serverTimestamp,runTransaction,updateDoc} from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
+import {getMessaging,getToken,onMessage} from "https://www.gstatic.com/firebasejs/12.19.0/firebase-messaging.js";
 
-const firebaseConfig={apiKey:"AIzaSyCNptG-KjGXiZC8m3aRqDRpLUsFczJIhlU",authDomain:"sm-online-nz.firebaseapp.com",projectId:"sm-online-nz",storageBucket:"sm-online-nz.firebasestorage.app",messagingSenderId:"926453668307",appId:"1:926453668307:web:eea1694724c0c2e73db726",measurementId:"G-81B2SYWD23"};
-const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app);
+const firebaseConfig={
+ apiKey:"AIzaSyCNptG-KjGXiZC8m3aRqDRpLUsFczJIhlU",
+ authDomain:"sm-online-nz.firebaseapp.com",
+ projectId:"sm-online-nz",
+ storageBucket:"sm-online-nz.firebasestorage.app",
+ messagingSenderId:"926453668307",
+ appId:"1:926453668307:web:eea1694724c0c2e73db726",
+ measurementId:"G-81B2SYWD23"
+};
 const ADMIN_UID="gOmc0VeiakVc6aKikc7Km2uw1Du2";
-const MARKET_COUNT=16;
-let currentUser=null,isAdmin=false,marketNames={},marketValues={},selectedMarket="1",selectedPage="1",selectedCategory="",adminCategories=[];
+const VAPID_KEY="BL5YB8zIjT8--Tbc7DO51_XAuE0ngiPXeLa7rPyGEdBdlsS1HsTQehDr1v0duqIX5cUtu-LMhxaGCHNRw7fmDwk";
+const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app);
+let currentUser=null,userData=null,isAdmin=false,currentMarket=1,currentPage=1;
+let marketNames={},pageNames={1:"Page 1",2:"Page 2",3:"Page 3",4:"Page 4"};
+let categories=[],messaging=null,swRegistration=null,unsubNotices=null,unsubCats=null;
 const $=id=>document.getElementById(id);
-const usernameEmail=u=>String(u||"").trim().toLowerCase().replace(/\s+/g,"")+"@sm-online-nz.local";
-function msg(id,t){if($(id)){$(id).textContent=t;$(id).style.display="block"}}
-function err(id,t){if($(id)){$(id).textContent=t;$(id).style.display="block"}}
-function clearMsg(...ids){ids.forEach(id=>{if($(id)){$(id).style.display="none";$(id).textContent=""}})}
-function safeText(v){return String(v??"")}
-function money(v){return Number(v||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})}
-function failText(e){const m={"auth/email-already-in-use":"हा Username आधीच वापरात आहे.","auth/invalid-email":"Username चुकीचा आहे.","auth/weak-password":"Password किमान 6 अक्षरांचा ठेवा.","auth/invalid-credential":"Username/Email किंवा Password चुकीचा आहे.","auth/user-not-found":"Account सापडला नाही.","auth/wrong-password":"Password चुकीचा आहे.","permission-denied":"Firebase Rules मुळे परवानगी मिळाली नाही.","auth/operation-not-allowed":"Firebase Authentication मध्ये Email/Password चालू नाही."};return m[e?.code]||e?.message||"काहीतरी चूक झाली."}
-window.openPage=id=>{document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id)?.classList.add("active");if(id==="page2")renderMarkets();if(id==="walletPage"){loadWallet();loadMyRequests()}};
-window.openFunds=(type)=>{
-  openPage("walletPage");
+const defaultMarkets={};
+for(let i=1;i<=16;i++) defaultMarkets[i]="Market "+i;
+function msg(t){alert(t)}
+window.showAuth=(v)=>{$("loginBox").classList.toggle("hidden",v!=="login");$("registerBox").classList.toggle("hidden",v!=="register")};
+function toggle(id,on){$(id).classList.toggle("hidden",!on)}
+function safeText(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
-  setTimeout(()=>{
-    const target=type==="deposit"
-      ? $("rechargePanel")
-      : $("withdrawPanel");
-
-    if(target){
-      target.scrollIntoView({
-        behavior:"smooth",
-        block:"start"
-      });
-    }
-  },150);
+window.register=async()=>{
+ const name=$("regName").value.trim(),email=$("regEmail").value.trim(),pass=$("regPass").value;
+ if(!name||!email||pass.length<6)return msg("नाव, Email आणि किमान 6 अक्षरांचा Password भरा.");
+ try{const cred=await createUserWithEmailAndPassword(auth,email,pass);
+ await setDoc(doc(db,"users",cred.user.uid),{name,email:email.toLowerCase(),demoPoints:100,createdAt:serverTimestamp()});
+ msg("खाते तयार झाले. सुरुवातीला 100 demo points दिले आहेत.");}catch(e){msg(e.message)}
 };
-window.showAuth=which=>{["authLogin","authCreate","authAdmin"].forEach(id=>$(id).classList.add("hidden"));const map={login:"authLogin",create:"authCreate",admin:"authAdmin"};$(map[which]).classList.remove("hidden");clearMsg("loginMsg","loginErr","createMsg","createErr","adminMsg","adminErr")};
-window.hideAuth=()=>["authLogin","authCreate","authAdmin"].forEach(id=>$(id).classList.add("hidden"));
-window.createUser=async()=>{clearMsg("createMsg","createErr");const mobile=$("createMobile").value.trim(),username=$("createUsername").value.trim(),name=$("createName").value.trim(),password=$("createPassword").value,confirm=$("createConfirm").value;if(!mobile||!username||!name||!password||!confirm)return err("createErr","सर्व माहिती भरा.");if(!/^[a-zA-Z0-9_.-]{3,24}$/.test(username))return err("createErr","Username 3 ते 24 अक्षरे; English अक्षरे/अंक वापरा.");if(password.length<6)return err("createErr","Password किमान 6 अक्षरांचा असावा.");if(password!==confirm)return err("createErr","दोन्ही Password सारखे नाहीत.");const key=username.toLowerCase();try{const usernameRef=doc(db,"usernames",key),old=await getDoc(usernameRef);if(old.exists())return err("createErr","हा Username आधीच घेतलेला आहे.");const credential=await createUserWithEmailAndPassword(auth,usernameEmail(username),password);await setDoc(usernameRef,{uid:credential.user.uid,username:key,createdAt:serverTimestamp()});await setDoc(doc(db,"users",credential.user.uid),{uid:credential.user.uid,username:key,name,mobile,wallet:0,createdAt:serverTimestamp()},{merge:true});currentUser=credential.user;isAdmin=currentUser.uid===ADMIN_UID;await loadSettings();await loadWallet();msg("createMsg","Account तयार झाले. Login सुरू होत आहे.");setTimeout(()=>openPage("page2"),600)}catch(e){console.error(e);err("createErr",failText(e))}};
-window.userLogin=async()=>{clearMsg("loginMsg","loginErr");const username=$("loginUsername").value.trim(),password=$("loginPassword").value;if(!username||!password)return err("loginErr","Username आणि Password भरा.");try{const c=await signInWithEmailAndPassword(auth,usernameEmail(username),password);currentUser=c.user;isAdmin=currentUser.uid===ADMIN_UID;await loadSettings();await loadWallet();await loadMyRequests();msg("loginMsg","Login झाले.");setTimeout(()=>openPage("page2"),350)}catch(e){console.error(e);err("loginErr",failText(e))}};
-window.adminLogin=async()=>{clearMsg("adminMsg","adminErr");const email=$("adminEmail").value.trim(),password=$("adminPassword").value;if(!email||!password)return err("adminErr","Admin Email आणि Password भरा.");try{const c=await signInWithEmailAndPassword(auth,email,password);if(c.user.uid!==ADMIN_UID){await signOut(auth);currentUser=null;isAdmin=false;return err("adminErr","Login झाले, पण हा UID Admin UID शी जुळत नाही. Firebase Authentication → Users मधील Admin UID तपासा.")}currentUser=c.user;isAdmin=true;await loadSettings();await loadMarkets();openPage("adminPanel");await renderAdminMarkets();await renderAdminCategories();await loadAdminRequests();await loadAdminPayments();msg("adminMsg","Admin Login झाले.")}catch(e){console.error(e);err("adminErr",failText(e)+" (Code: "+(e.code||"unknown")+")")}};
-window.logout=async()=>{try{await signOut(auth)}catch(e){}currentUser=null;isAdmin=false;openPage("page1");hideAuth()};
-onAuthStateChanged(auth,async user=>{currentUser=user;isAdmin=!!user&&user.uid===ADMIN_UID;if(user){await loadSettings();await loadWallet();if(isAdmin){await loadMarkets();}}});
-async function loadSettings(){try{const s=await getDoc(doc(db,"settings","main"));if(!s.exists())return;const d=s.data();if(d.appName){$("brandName").textContent=d.appName;$("homeBrand").textContent=d.appName;$("landingTitle").textContent=d.appName;document.title=d.appName;$("setAppName").value=d.appName}if(d.appPhoto){$("appPhoto").src=d.appPhoto;$("appPhoto").classList.remove("hidden")}if(d.infoText)$("infoText").textContent=d.infoText;if(d.whatsapp){$("walletWhatsapp").textContent="WhatsApp: "+d.whatsapp;$("setWhatsApp").value=d.whatsapp}if(d.scannerPhoto){$("walletQR").src=d.scannerPhoto;$("walletQR").classList.remove("hidden")}marketNames=d.marketNames||marketNames;marketValues=d.marketValues||marketValues;renderMarkets();if(isAdmin)renderAdminMarkets()}catch(e){console.error("Settings",e)}}
-function defaults(){for(let i=1;i<=MARKET_COUNT;i++){if(!marketNames[i])marketNames[i]="Market "+i;if(marketValues[i]===undefined)marketValues[i]=""}}
-async function loadMarkets(){try{const s=await getDoc(doc(db,"settings","main"));if(s.exists()){const d=s.data();marketNames=d.marketNames||marketNames;marketValues=d.marketValues||marketValues}defaults();renderMarkets();if(isAdmin)renderAdminMarkets()}catch(e){console.error(e);defaults();renderMarkets()}}
-function marketIsVisible(i){return i>=1&&i<=MARKET_COUNT}
-function renderMarkets(){defaults();const box=$("marketGrid");if(!box)return;box.innerHTML="";for(let i=1;i<=MARKET_COUNT;i++){if(!marketIsVisible(i))continue;const card=document.createElement("div");card.className="market";const top=document.createElement("div");top.className="marketTop";const info=document.createElement("div");const name=document.createElement("div");name.className="marketName";name.textContent=marketNames[i];const val=document.createElement("div");val.className="marketValue";val.textContent=marketValues[i]||"—";const status=document.createElement("span");status.className="marketStatus open";status.textContent="● Open";info.append(name,val,status);const play=document.createElement("button");play.className="gold play";play.textContent="▶ Play";play.onclick=()=>openMarket(String(i));top.append(info,play);const bottom=document.createElement("div");bottom.className="marketBottom";bottom.innerHTML="<span>◷ Open: 09:00 AM</span><span>◷ Close: 11:00 PM</span>";card.append(top,bottom);box.append(card)}}
-window.openMarket=async id=>{selectedMarket=String(id);$("marketTitle").textContent=marketNames[id]||"Market";$("marketInfo").textContent=marketValues[id]||"";$("marketPages").innerHTML="";$("categoryPanel").classList.add("hidden");$("payPanel").classList.add("hidden");for(let p=1;p<=4;p++){const b=document.createElement("button");b.className="gold";b.textContent="Page "+p;b.onclick=()=>loadCategories(id,String(p));$("marketPages").append(b)}openPage("marketPage")};
-async function loadCategories(m,p){selectedMarket=String(m);selectedPage=String(p);$("categoryTitle").textContent=(marketNames[m]||"Market")+" — Page "+p;$("categoryPanel").classList.remove("hidden");$("categoryList").textContent="Loading...";$("payPanel").classList.add("hidden");try{let s=await getDoc(doc(db,"marketPages",m+"_page"+p));if(!s.exists())s=await getDoc(doc(db,"marketPages",m+"_open_page"+p));const data=s.exists()?s.data():{};const cats=Array.isArray(data.categories)?data.categories:[];$("categoryList").innerHTML="";if(!cats.length){$("categoryList").textContent="या Page मध्ये Category नाही.";return}cats.forEach(n=>{const b=document.createElement("button");b.className="category";const label=document.createElement("b");label.textContent=n;const pay=document.createElement("span");pay.className="tag";pay.textContent="Pay";b.append(label,pay);b.onclick=()=>{selectedCategory=String(n);$("selectedCategory").textContent=selectedCategory;$("payAmount").value="";clearMsg("payMsg","payErr");$("payPanel").classList.remove("hidden")};$("categoryList").append(b)})}catch(e){$("categoryList").textContent=failText(e)}}
-
-window.payCategory = async () => {
-  clearMsg("payMsg", "payErr");
-
-  if (!currentUser)
-    return err("payErr", "आधी User Login करा.");
-
-  const amount = Number($("payAmount").value);
-
-  if (!selectedCategory)
-    return err("payErr", "Category निवडा.");
-
-  if (!Number.isFinite(amount) || amount < 5)
-    return err("payErr", "कमीत कमी ₹5 भरा.");
-
-  try {
-    const uref = doc(db, "users", currentUser.uid);
-    const pref = doc(collection(db, "payments"));
-
-    await runTransaction(db, async (tx) => {
-      const us = await tx.get(uref);
-
-      if (!us.exists())
-        throw new Error("User profile सापडला नाही.");
-
-      const userData = us.data();
-      const balance = Number(userData.wallet || 0);
-
-      if (balance < amount)
-        throw new Error("Wallet Balance कमी आहे.");
-
-      const newBalance = balance - amount;
-
-      tx.update(uref, {
-        wallet: newBalance,
-        updatedAt: serverTimestamp(),
-        lastPaymentId: pref.id
-      });
-
-      tx.set(pref, {
-        userId: currentUser.uid,
-        username: userData.username || "",
-        userName: userData.name || "",
-        userEmail: currentUser.email || "",
-        marketId: selectedMarket,
-        marketName: marketNames[selectedMarket] || "",
-        page: selectedPage,
-        itemName: selectedCategory,
-        amount: amount,
-        walletBefore: balance,
-        walletAfter: newBalance,
-        status: "Paid",
-        type: "MarketPay",
-        createdAt: serverTimestamp()
-      });
-    });
-
-    $("payAmount").value = "";
-    msg("payMsg", "Payment झाले. ₹" + amount +
-        " कट झाले. नवीन Wallet Balance अपडेट झाला.");
-    await loadWallet();
-
-  } catch (e) {
-    console.error("Category Payment Error:", e);
-    err("payErr", failText(e) +
-        " (Code: " + (e.code || "unknown") + ")");
-  }
+window.login=async()=>{try{await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPass").value)}catch(e){msg(e.message)}};
+window.logout=async()=>{if(unsubNotices)unsubNotices();if(unsubCats)unsubCats();await signOut(auth)};
+onAuthStateChanged(auth,async user=>{
+ currentUser=user;
+ if(!user){toggle("authView",true);toggle("appView",false);toggle("logoutBtn",false);$("topUser").textContent="Guest";return}
+ try{
+  const snap=await getDoc(doc(db,"users",user.uid));userData=snap.exists()?snap.data():{name:user.email,demoPoints:0};
+  if(!snap.exists())await setDoc(doc(db,"users",user.uid),{name:user.email,email:user.email,demoPoints:0},{merge:true});
+  isAdmin=user.uid===ADMIN_UID;
+  toggle("authView",false);toggle("appView",true);toggle("logoutBtn",true);toggle("adminBox",isAdmin);
+  $("topUser").textContent=user.email;$("welcomeName").textContent=userData.name||user.email;
+  await loadSettings();await refreshBalance();renderMarkets();loadHistory();listenNotices();if(isAdmin)renderAdmin();
+ }catch(e){msg("डेटा लोड करताना त्रुटी: "+e.message)}
+});
+async function loadSettings(){
+ const s=await getDoc(doc(db,"settings","main"));
+ if(s.exists()){const d=s.data();marketNames=d.marketNames||{};pageNames=d.pageNames||pageNames}
+ else {marketNames={...defaultMarkets};}
+}
+function renderMarkets(){
+ $("marketGrid").innerHTML="";
+ for(let i=1;i<=16;i++){
+  const b=document.createElement("button");b.className="market";
+  b.innerHTML=safeText(marketNames[i]||defaultMarkets[i])+"<small>4 Pages</small>";
+  b.onclick=()=>openMarket(i);$("marketGrid").appendChild(b);
+ }
+}
+window.openMarket=async id=>{
+ currentMarket=id;toggle("marketView",true);$("marketTitle").textContent=marketNames[id]||defaultMarkets[id];
+ $("pageTabs").innerHTML="";
+ for(let p=1;p<=4;p++){const b=document.createElement("button");b.className=p===1?"blue":"secondary";b.textContent=pageNames[p]||("Page "+p);b.onclick=()=>loadPage(p);$("pageTabs").appendChild(b)}
+ await loadPage(1);
 };
-
-async function loadWallet(){if(!currentUser)return;try{const s=await getDoc(doc(db,"users",currentUser.uid));const b=s.exists()?Number(s.data().wallet||0):0;["homeBalance","walletBalance","historyBalance"].forEach(id=>{if($(id))$(id).textContent=money(b)})}catch(e){console.error(e)}}
-window.submitRecharge=async()=>{clearMsg("rechargeMsg","rechargeErr");if(!currentUser)return err("rechargeErr","आधी Login करा.");const amount=Number($("rechargeAmount").value),txn=$("rechargeTxn").value.trim();if(amount<200)return err("rechargeErr","किमान Recharge ₹200 आहे.");if(!txn)return err("rechargeErr","Transaction ID / UTR भरा.");try{const u=await getDoc(doc(db,"users",currentUser.uid));await addDoc(collection(db,"walletRequests"),{userId:currentUser.uid,username:u.exists()?u.data().username:"",userName:u.exists()?u.data().name:"",userEmail:currentUser.email||"",amount,transactionId:txn,status:"Pending",type:"Recharge",createdAt:serverTimestamp()});msg("rechargeMsg","Recharge Request पाठवली. Admin approval नंतर Wallet मध्ये रक्कम जमा होईल.");$("rechargeAmount").value="";$("rechargeTxn").value="";await loadMyRequests()}catch(e){console.error(e);err("rechargeErr",failText(e))}};
-window.submitWithdrawal=async()=>{clearMsg("withdrawMsg","withdrawErr");if(!currentUser)return err("withdrawErr","आधी Login करा.");const amount=Number($("withdrawAmount").value),upi=$("withdrawUPI").value.trim();if(!Number.isFinite(amount)||amount<500)return err("withdrawErr","किमान Withdrawal ₹500 आहे.");if(!upi)return err("withdrawErr","UPI ID भरा.");try{const u=await getDoc(doc(db,"users",currentUser.uid));await addDoc(collection(db,"walletRequests"),{userId:currentUser.uid,username:u.exists()?u.data().username:"",userName:u.exists()?u.data().name:"",userEmail:currentUser.email||"",amount,upiId:upi,status:"Pending",type:"Withdrawal",createdAt:serverTimestamp()});msg("withdrawMsg","Withdrawal Request Admin कडे पाठवली.");$("withdrawAmount").value="";$("withdrawUPI").value="";await loadMyRequests()}catch(e){console.error(e);err("withdrawErr",failText(e))}};
-async function loadMyRequests(){if(!currentUser)return;try{const s=await getDocs(query(collection(db,"walletRequests"),where("userId","==",currentUser.uid)));const box=$("myRequests");box.innerHTML="";if(s.empty){box.textContent="अजून Request नाही.";return}s.forEach(d=>{const x=d.data(),c=document.createElement("div");c.className="request";c.textContent=(x.type||"Recharge")+" ₹"+money(x.amount)+" — "+(x.status||"Pending")+(x.transactionId?" | UTR: "+x.transactionId:"");box.append(c)})}catch(e){$("myRequests").textContent=failText(e)}}
-window.loadHistory=async()=>{if(!currentUser)return;await loadWallet();const targets=[["payments","userPayments","Payment History"],["recharges","userRecharges","Recharge History"],["withdrawals","userWithdrawals","Withdrawal History"]];targets.forEach(([a,id])=>$(id).innerHTML="Loading...");try{const [ps,rs]=await Promise.all([getDocs(query(collection(db,"payments"),where("userId","==",currentUser.uid))),getDocs(query(collection(db,"walletRequests"),where("userId","==",currentUser.uid)))]);const paymentBox=$("userPayments"),catBox=$("userCategoryHistory");paymentBox.innerHTML="";catBox.innerHTML="";if(ps.empty){paymentBox.textContent="अजून Payment नाही.";catBox.textContent="अजून Category निवडलेली नाही."}ps.forEach(d=>{const x=d.data(),c=document.createElement("div");c.className="request";c.textContent=(x.marketName||"Market")+" / Page "+(x.page||"")+" / "+(x.itemName||"")+" — ₹"+money(x.amount)+" — "+(x.status||"");paymentBox.append(c);catBox.append(c.cloneNode(true))});const recharge=$("userRecharges"),withdraw=$("userWithdrawals");recharge.innerHTML="";withdraw.innerHTML="";let nr=0,nw=0;rs.forEach(d=>{const x=d.data(),c=document.createElement("div");c.className="request";c.textContent="₹"+money(x.amount)+" — "+(x.status||"Pending")+(x.transactionId?" | UTR: "+x.transactionId:"");if(x.type==="Withdrawal"){withdraw.append(c);nw++}else{recharge.append(c);nr++}});if(!nr)recharge.textContent="Recharge History नाही.";if(!nw)withdraw.textContent="Withdrawal History नाही."}catch(e){console.error(e)}};
-window.contactWhatsApp=async()=>{try{const s=await getDoc(doc(db,"settings","main"));const n=s.exists()?String(s.data().whatsapp||""):"";const digits=n.replace(/\D/g,"");if(digits)location.href="https://wa.me/"+digits;else alert("Admin ने WhatsApp Number सेट केलेला नाही.")}catch(e){alert("WhatsApp Number मिळाला नाही.")}};
-window.saveSetting=async(field,inputId)=>{if(!isAdmin)return alert("फक्त Admin.");clearMsg("settingsMsg","settingsErr");const value=$(inputId).value.trim();if(!value)return err("settingsErr","माहिती भरा.");try{await setDoc(doc(db,"settings","main"),{[field]:value},{merge:true});await loadSettings();msg("settingsMsg","Settings सेव्ह झाल्या.")}catch(e){err("settingsErr",failText(e))}};
-window.saveImageSetting=async(inputId,field)=>{if(!isAdmin)return alert("फक्त Admin.");clearMsg("settingsMsg","settingsErr");const f=$(inputId).files[0];if(!f)return err("settingsErr","Image निवडा.");if(f.size>900000)return err("settingsErr","Image 900 KB पेक्षा लहान ठेवा; Firestore मध्ये image सेव्ह होते.");const r=new FileReader();r.onload=async()=>{try{await setDoc(doc(db,"settings","main"),{[field]:r.result},{merge:true});await loadSettings();msg("settingsMsg","Image सेव्ह झाली.")}catch(e){err("settingsErr",failText(e))}};r.readAsDataURL(f)};
-window.renderAdminMarkets=async()=>{if(!isAdmin)return;defaults();const box=$("adminMarkets");box.innerHTML="";const sel=$("adminMarketSelect");sel.innerHTML="";for(let i=1;i<=MARKET_COUNT;i++){const opt=document.createElement("option");opt.value=String(i);opt.textContent=i+" — "+marketNames[i];sel.append(opt);const row=document.createElement("div");row.className="adminSection";const title=document.createElement("b");title.textContent="Market "+i;const name=document.createElement("input");name.id="marketName"+i;name.value=marketNames[i];name.placeholder="Market name";const val=document.createElement("input");val.id="marketValue"+i;val.value=marketValues[i]||"";val.placeholder="Box text / number";row.append(title,name,val);box.append(row)}};
-window.saveAllMarketNames=async()=>{if(!isAdmin)return alert("फक्त Admin.");clearMsg("marketsMsg","marketsErr");const names={},values={};for(let i=1;i<=MARKET_COUNT;i++){names[i]=$("marketName"+i).value.trim()||("Market "+i);values[i]=$("marketValue"+i).value.trim()}try{await setDoc(doc(db,"settings","main"),{marketNames:names,marketValues:values},{merge:true});marketNames=names;marketValues=values;await renderAdminMarkets();renderMarkets();msg("marketsMsg","16 मार्केटची माहिती सेव्ह झाली.")}catch(e){err("marketsErr",failText(e))}};
-window.renderAdminCategories=async()=>{if(!isAdmin)return;const m=$("adminMarketSelect").value||"1",p=$("adminPageSelect").value||"1",box=$("adminCategories");box.textContent="Loading...";try{let s=await getDoc(doc(db,"marketPages",m+"_page"+p));if(!s.exists())s=await getDoc(doc(db,"marketPages",m+"_open_page"+p));adminCategories=s.exists()&&Array.isArray(s.data().categories)?s.data().categories.map(String):[];box.innerHTML="";adminCategories.forEach((v,i)=>appendAdminCategory(v));}catch(e){box.textContent=failText(e)}};
-function appendAdminCategory(value=""){const row=document.createElement("div");row.className="row";const inp=document.createElement("input");inp.className="adminCategory";inp.value=value;inp.placeholder="Category name / value";const rem=document.createElement("button");rem.className="red";rem.textContent="Remove";rem.onclick=()=>row.remove();row.append(inp,rem);$("adminCategories").append(row)}
-window.addAdminCategory=()=>appendAdminCategory("");
-window.saveAdminCategories=async()=>{if(!isAdmin)return alert("फक्त Admin.");clearMsg("categoriesMsg","categoriesErr");const m=$("adminMarketSelect").value||"1",p=$("adminPageSelect").value||"1";const categories=[...document.querySelectorAll(".adminCategory")].map(x=>x.value.trim()).filter(Boolean);try{await setDoc(doc(db,"marketPages",m+"_page"+p),{categories,updatedAt:serverTimestamp()},{merge:true});msg("categoriesMsg","Categories सेव्ह झाल्या.");if(selectedMarket===m&&selectedPage===p)await loadCategories(m,p)}catch(e){err("categoriesErr",failText(e))}};
-window.loadAdminRequests=async()=>{if(!isAdmin)return;for(const id of ["adminRechargeRequests","adminWithdrawalRequests"])$(id).textContent="Loading...";try{const s=await getDocs(collection(db,"walletRequests"));const rec=[],wd=[];s.forEach(d=>{const x={id:d.id,...d.data()};(x.type==="Withdrawal"?wd:rec).push(x)});renderRequests(rec,"adminRechargeRequests");renderRequests(wd,"adminWithdrawalRequests")}catch(e){$("adminRechargeRequests").textContent=failText(e);$("adminWithdrawalRequests").textContent=failText(e)}};
-function renderRequests(items,id){const box=$(id);box.innerHTML="";if(!items.length){box.textContent="Request नाही.";return}items.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)).forEach(x=>{const c=document.createElement("div");c.className="request";const p=document.createElement("p");p.textContent=(x.type||"Recharge")+" ₹"+money(x.amount)+" — "+(x.status||"Pending");c.append(p);const details=document.createElement("p");details.className="small";details.textContent="User: "+(x.userName||x.username||x.userEmail||x.userId||"")+" | "+(x.transactionId?"UTR: "+x.transactionId:"UPI: "+(x.upiId||""));c.append(details);if(x.status==="Pending"){const row=document.createElement("div");row.className="btnrow";const a=document.createElement("button");a.className="green";a.textContent="Approve";a.onclick=()=>processRequest(x,true);const r=document.createElement("button");r.className="red";r.textContent="Reject";r.onclick=()=>processRequest(x,false);row.append(a,r);c.append(row)}box.append(c)})}
-async function processRequest(x,approve){if(!isAdmin)return;try{const req=doc(db,"walletRequests",x.id);if(x.type==="Withdrawal"&&approve){await runTransaction(db,async tx=>{const rs=await tx.get(req);if(!rs.exists()||rs.data().status!=="Pending")throw new Error("Request आधीच Process झाली आहे.");const ur=doc(db,"users",x.userId),us=await tx.get(ur);const bal=us.exists()?Number(us.data().wallet||0):0;if(bal<Number(x.amount))throw new Error("User Wallet मध्ये पुरेशी रक्कम नाही.");tx.update(ur,{wallet:bal-Number(x.amount),updatedAt:serverTimestamp()});tx.update(req,{status:"Approved",processedAt:serverTimestamp()})})}else if(x.type!=="Withdrawal"&&approve){await runTransaction(db,async tx=>{const rs=await tx.get(req);if(!rs.exists()||rs.data().status!=="Pending")throw new Error("Request आधीच Process झाली आहे.");const ur=doc(db,"users",x.userId),us=await tx.get(ur);const bal=us.exists()?Number(us.data().wallet||0):0;tx.set(ur,{wallet:bal+Number(x.amount),updatedAt:serverTimestamp()},{merge:true});tx.update(req,{status:"Approved",processedAt:serverTimestamp()})})}else{await updateDoc(req,{status:"Rejected",processedAt:serverTimestamp()})}await loadAdminRequests();alert(approve?"Request Approved.":"Request Rejected.");}catch(e){alert("Process झाले नाही: "+failText(e))}}
-window.loadAdminPayments=async()=>{if(!isAdmin)return;const box=$("adminPayments");box.textContent="Loading...";try{const s=await getDocs(collection(db,"payments"));box.innerHTML="";if(s.empty){box.textContent="Payment History नाही.";return}const arr=[];s.forEach(d=>arr.push(d.data()));arr.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));arr.forEach(x=>{const c=document.createElement("div");c.className="request";c.textContent="₹"+money(x.amount)+" | "+(x.userName||x.username||x.userEmail||x.userId||"")+" | "+(x.marketName||"")+" | "+(x.itemName||"")+" | "+(x.status||"");box.append(c)})}catch(e){box.textContent=failText(e)}};
+window.backMarkets=()=>toggle("marketView",false);
+async function loadPage(p){
+ currentPage=p;document.querySelectorAll("#pageTabs button").forEach((b,i)=>{b.className=i+1===p?"blue":"secondary"});
+ $("categoryList").innerHTML="<p class='muted'>लोड होत आहे...</p>";
+ try{
+  const q=query(collection(db,"categories"),where("marketId","==",currentMarket),where("pageId","==",p));
+  const s=await getDocs(q);categories=s.docs.map(d=>({id:d.id,...d.data()}));renderCategories();
+ }catch(e){$("categoryList").textContent="Category लोड झाली नाही: "+e.message}
+}
+function renderCategories(){
+ if(!categories.length){$("categoryList").innerHTML="<p class='muted'>या Page मध्ये अजून Category नाही.</p>";return}
+ $("categoryList").innerHTML="";
+ categories.forEach(c=>{
+  const d=document.createElement("div");d.className="item";
+  const title=document.createElement("b");title.textContent=c.title||"Category";
+  const info=document.createElement("div");info.className="muted";info.textContent="किंमत: "+(Number(c.cost)||0)+" demo points";
+  const btn=document.createElement("button");btn.textContent="Demo निवडा";btn.onclick=()=>useCategory(c);
+  d.append(title,info,btn);$("categoryList").appendChild(d);
+ });
+}
+async function useCategory(c){
+ const cost=Math.max(0,Number(c.cost)||0);
+ if(!confirm("ही demo category निवडायची? "+cost+" demo points वापरले जातील."))return;
+ try{
+  await runTransaction(db,async tx=>{
+   const uref=doc(db,"users",currentUser.uid),us=await tx.get(uref);
+   const bal=Number(us.data()?.demoPoints)||0;if(bal<cost)throw new Error("Demo points पुरेसे नाहीत.");
+   tx.update(uref,{demoPoints:bal-cost});
+   tx.set(doc(collection(db,"demoSelections")),{uid:currentUser.uid,email:currentUser.email,marketId:currentMarket,pageId:currentPage,categoryId:c.id,categoryTitle:c.title,pointsUsed:cost,createdAt:serverTimestamp()});
+  });
+  msg("Demo निवड सेव्ह झाली.");refreshBalance();loadHistory();
+ }catch(e){msg(e.message)}
+}
+async function refreshBalance(){const s=await getDoc(doc(db,"users",currentUser.uid));userData=s.data()||{};$("balance").textContent=Number(userData.demoPoints)||0}
+async function loadHistory(){
+ try{const q=query(collection(db,"demoSelections"),where("uid","==",currentUser.uid),orderBy("createdAt","desc"),limit(20));const s=await getDocs(q);
+ $("historyList").innerHTML=s.empty?"अजून नोंद नाही.":s.docs.map(d=>{const x=d.data();return `<div class="item">${safeText(x.categoryTitle)} · ${safeText(x.pointsUsed)} points <div class="muted">${safeText(x.email||"")}</div></div>`}).join("");
+ }catch(e){$("historyList").textContent="इतिहास दिसत नाही: "+e.message}
+}
+function renderAdmin(){
+ $("marketNameInputs").innerHTML="";$("pageNameInputs").innerHTML="";
+ for(let i=1;i<=16;i++)$("marketNameInputs").innerHTML+=`<label>Market ${i}<input id="mn${i}" value="${safeText(marketNames[i]||defaultMarkets[i])}"></label>`;
+ for(let p=1;p<=4;p++)$("pageNameInputs").innerHTML+=`<label>Page ${p}<input id="pn${p}" value="${safeText(pageNames[p]||("Page "+p))}"></label>`;
+ $("catMarket").innerHTML=Array.from({length:16},(_,i)=>`<option value="${i+1}">${safeText(marketNames[i+1]||defaultMarkets[i+1])}</option>`).join("");
+ $("catPage").innerHTML=Array.from({length:4},(_,i)=>`<option value="${i+1}">${safeText(pageNames[i+1]||("Page "+(i+1)))}</option>`).join("");
+}
+window.saveMarketNames=async()=>{
+ if(!isAdmin)return msg("Admin परवानगी आवश्यक.");
+ for(let i=1;i<=16;i++)marketNames[i]=$("mn"+i).value.trim()||("Market "+i);
+ await setDoc(doc(db,"settings","main"),{marketNames},{merge:true});renderMarkets();renderAdmin();msg("Market नावे सेव्ह झाली.");
+};
+window.savePageNames=async()=>{
+ if(!isAdmin)return msg("Admin परवानगी आवश्यक.");
+ for(let p=1;p<=4;p++)pageNames[p]=$("pn"+p).value.trim()||("Page "+p);
+ await setDoc(doc(db,"settings","main"),{pageNames},{merge:true});renderAdmin();
+ if(!$("marketView").classList.contains("hidden"))openMarket(currentMarket);
+ msg("Page नावे सेव्ह झाली.");
+};
+window.addCategory=async()=>{
+ if(!isAdmin)return msg("Admin परवानगी आवश्यक.");
+ const title=$("catTitle").value.trim(),marketId=Number($("catMarket").value),pageId=Number($("catPage").value),cost=Number($("catCost").value);
+ if(!title||cost<0||!Number.isFinite(cost))return msg("Category नाव आणि योग्य points भरा.");
+ try{await addDoc(collection(db,"categories"),{title,marketId,pageId,cost,createdAt:serverTimestamp(),createdBy:currentUser.uid});$("catTitle").value="";msg("Category जोडली.");if(currentMarket===marketId&&currentPage===pageId)loadPage(pageId)}catch(e){msg(e.message)}
+};
+window.addDemoPoints=async()=>{
+ if(!isAdmin)return msg("Admin परवानगी आवश्यक.");
+ const email=$("creditEmail").value.trim().toLowerCase(),amount=Number($("creditAmount").value);
+ if(!email||!Number.isInteger(amount)||amount<1)return msg("Email आणि points भरा.");
+ try{const q=query(collection(db,"users"),where("email","==",email));const s=await getDocs(q);if(s.empty)return msg("हा user सापडला नाही.");
+ const ref=s.docs[0].ref;await updateDoc(ref,{demoPoints:(Number(s.docs[0].data().demoPoints)||0)+amount});msg("Demo points दिले.");}catch(e){msg(e.message)}
+};
+window.publishNotice=async()=>{
+ if(!isAdmin)return msg("Admin परवानगी आवश्यक.");
+ const title=$("noticeTitle").value.trim(),body=$("noticeBody").value.trim();if(!title||!body)return msg("शीर्षक आणि सूचना लिहा.");
+ try{await addDoc(collection(db,"announcements"),{title,body,createdAt:serverTimestamp(),createdBy:currentUser.uid});$("noticeTitle").value="";$("noticeBody").value="";msg("सूचना प्रकाशित झाली.");}catch(e){msg(e.message)}
+};
+function listenNotices(){
+ const q=query(collection(db,"announcements"),orderBy("createdAt","desc"),limit(5));
+ if(unsubNotices)unsubNotices();
+ unsubNotices=onSnapshot(q,s=>{$("announcementArea").innerHTML=s.docs.map(d=>`<div class="notice"><b>${safeText(d.data().title)}</b><div>${safeText(d.data().body)}</div></div>`).join("")});
+}
+async function setupMessaging(){
+ if(!("serviceWorker" in navigator)||!("Notification" in window))return;
+ try{
+  swRegistration=await navigator.serviceWorker.register("./firebase-messaging-sw.js");
+  messaging=getMessaging(app);
+  onMessage(messaging,payload=>{const title=payload.notification?.title||"SM.OnlineNZ";const body=payload.notification?.body||"नवीन सूचना आली आहे.";alert(title+"\n"+body)});
+ }catch(e){console.warn("Messaging setup:",e)}
+}
+window.enableNotifications=async()=>{
+ if(!currentUser)return msg("आधी Login करा.");
+ if(!messaging){await setupMessaging();if(!messaging)return msg("या Browser मध्ये FCM उपलब्ध नाही.");}
+ try{
+  const permission=await Notification.requestPermission();if(permission!=="granted")return msg("Notification परवानगी मिळाली नाही.");
+  const token=await getToken(messaging,{vapidKey:VAPID_KEY,serviceWorkerRegistration:swRegistration||await navigator.serviceWorker.ready});
+  if(!token)return msg("FCM token मिळाला नाही.");
+  await setDoc(doc(db,"users",currentUser.uid),{fcmToken:token,notificationsEnabled:true,notificationUpdatedAt:serverTimestamp()},{merge:true});
+  msg("Notification परवानगी आणि Token सेव्ह झाले.");
+ }catch(e){console.error(e);msg("Notification सुरू झाले नाही: "+(e.message||e))}
+};
+setupMessaging();
 </script>
 </body>
-</html>  
+</html>
