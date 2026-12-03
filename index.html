@@ -6,7 +6,7 @@
 <title>SM.OnlineNZ</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#d6a500">
-<meta name="description" content="SM.OnlineNZ - Multilingual Demo Gaming Platform">
+<meta name="description" content="SM.OnlineNZ - Multilingual  Gaming Platform">
 <style>
 :root{--gold:#d6a500;--gold2:#f2d37b;--cream:#fff8e8;--ink:#171717;--muted:#777;--line:#ead9a9;--red:#d63c45;--green:#16845b}
 *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--cream)}
@@ -74,6 +74,11 @@ input,select,textarea{width:100%;border:1px solid #d5d0c5;border-radius:11px;pad
 <section id="page2" class="page"><div class="container">
   <div class="brand"><div class="brandMark">S</div><div id="homeBrand">SM.OnlineNZ</div></div>
   <div class="balance">₹ <span id="homeBalance">0.00</span> <span class="small">Wallet Balance</span></div>
+  <div class="panel">
+  <h3>🔔 Notifications</h3>
+  <p class="small">नवीन सूचना मोबाईलवर मिळवण्यासाठी Notifications सुरू करा.</p>
+  <button class="full gold" onclick="enableNotifications()">🔔 Notification सुरू करा</button>
+</div>
   <div class="topactions">
   <button class="action" onclick="openFunds('deposit')">
     <span>⇩</span>Deposit
@@ -165,7 +170,7 @@ input,select,textarea{width:100%;border:1px solid #d5d0c5;border-radius:11px;pad
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
 import {getFirestore,doc,getDoc,setDoc,addDoc,collection,getDocs,query,where,serverTimestamp,runTransaction,updateDoc} from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
-
+import {getMessaging,getToken,onMessage} from "https://www.gstatic.com/firebasejs/12.19.0/firebase-messaging.js";
 const firebaseConfig={apiKey:"AIzaSyCNptG-KjGXiZC8m3aRqDRpLUsFczJIhlU",authDomain:"sm-online-nz.firebaseapp.com",projectId:"sm-online-nz",storageBucket:"sm-online-nz.firebasestorage.app",messagingSenderId:"926453668307",appId:"1:926453668307:web:eea1694724c0c2e73db726",measurementId:"G-81B2SYWD23"};
 const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app);
 
@@ -363,7 +368,7 @@ window.submitWithdrawal=async()=>{
       });
     });
 
-    msg("withdrawMsg","Withdrawal Request पाठवली. ₹"+amount+" Demo Wallet मधून कमी झाले.");
+    msg("withdrawMsg","Withdrawal Request पाठवली. ₹"+amount+"  Wallet मधून कमी झाले.");
     $("withdrawAmount").value="";
     $("withdrawUPI").value="";
     await loadWallet();
@@ -477,7 +482,7 @@ async function processRequest(x, approve) {
 
         if (deductLegacy) {
           if (balance < amount) {
-            throw new Error("User Demo Wallet मध्ये पुरेशी रक्कम नाही.");
+            throw new Error("User  Wallet मध्ये पुरेशी रक्कम नाही.");
           }
 
           tx.update(userRef, {
