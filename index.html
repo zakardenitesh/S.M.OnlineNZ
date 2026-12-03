@@ -77,7 +77,7 @@ input,select,textarea{width:100%;border:1px solid #d5d0c5;border-radius:11px;pad
   <div class="panel">
   <h3>🔔 Notifications</h3>
   <p class="small">नवीन सूचना मोबाईलवर मिळवण्यासाठी Notifications सुरू करा.</p>
-  <button class="full gold" onclick="enableNotifications()">🔔 Notification सुरू करा</button>
+<button class="full gold" onclick="enableNotifications()">🔔 Notification सुरू करा</button>
 </div>
   <div class="topactions">
   <button class="action" onclick="openFunds('deposit')">
@@ -174,19 +174,17 @@ import {getMessaging,getToken,onMessage} from "https://www.gstatic.com/firebasej
 const firebaseConfig={apiKey:"AIzaSyCNptG-KjGXiZC8m3aRqDRpLUsFczJIhlU",authDomain:"sm-online-nz.firebaseapp.com",projectId:"sm-online-nz",storageBucket:"sm-online-nz.firebasestorage.app",messagingSenderId:"926453668307",appId:"1:926453668307:web:eea1694724c0c2e73db726",measurementId:"G-81B2SYWD23"};
 const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app);
 
+const VAPID_PUBLIC_KEY = "BL5YB8zIjT8--Tbc7DO51_XAuE0ngiPXeLa7rPyGEdBdlsS1HsTQehDr1v0duqIX5cUtu-LMhxaGCHNRw7fmDwk";
+
 let messaging = null;
+let notificationRegistration = null;
 
 if ("serviceWorker" in navigator && "Notification" in window) {
   try {
     messaging = getMessaging(app);
 
-    navigator.serviceWorker.register("./firebase-messaging-sw.js")
-      .then((registration) => {
-        console.log("Notification Service Worker Ready");
-      })
-      .catch((error) => {
-        console.error("Service Worker Error:", error);
-      });
+    notificationRegistration =
+      navigator.serviceWorker.register("./firebase-messaging-sw.js");
 
     onMessage(messaging, (payload) => {
       const title = payload.notification?.title || "SM.OnlineNZ";
@@ -194,10 +192,61 @@ if ("serviceWorker" in navigator && "Notification" in window) {
       alert(title + "\n" + body);
     });
 
+    console.log("Firebase Messaging Ready");
+
   } catch (error) {
     console.error("Messaging Error:", error);
   }
 }
+
+window.enableNotifications = async () => {
+  if (!currentUser) {
+    alert("आधी User Login करा.");
+    return;
+  }
+
+  if (!messaging || !notificationRegistration) {
+    alert("या Browser मध्ये Notification उपलब्ध नाही किंवा Service Worker सुरू झाला नाही.");
+    return;
+  }
+
+  try {
+    const permission = await Notification.requestPermission();
+
+    if (permission !== "granted") {
+      alert("Notification Permission मिळाली नाही. Browser Settings मध्ये परवानगी द्या.");
+      return;
+    }
+
+    const registration = await notificationRegistration;
+
+    const token = await getToken(messaging, {
+      vapidKey: VAPID_PUBLIC_KEY,
+      serviceWorkerRegistration: registration
+    });
+
+    if (!token) {
+      alert("FCM Token तयार झाला नाही.");
+      return;
+    }
+
+    await setDoc(
+      doc(db, "fcmTokens", currentUser.uid),
+      {
+        token: token,
+        userId: currentUser.uid,
+        updatedAt: serverTimestamp()
+      },
+      { merge: true }
+    );
+
+    alert("Notification सुरू झाले! Token Firebase मध्ये सेव्ह झाला.");
+
+  } catch (error) {
+    console.error("Notification Setup Error:", error);
+    alert("Notification सुरू झाले नाही: " + (error.message || error));
+  }
+};
 
 const ADMIN_UID="gOmc0VeiakVc6aKikc7Km2uw1Du2";
 const MARKET_COUNT=16;
