@@ -325,4 +325,4 @@ async function processRequest(x,approve){if(!isAdmin)return;try{const req=doc(db
 window.loadAdminPayments=async()=>{if(!isAdmin)return;const box=$("adminPayments");box.textContent="Loading...";try{const s=await getDocs(collection(db,"payments"));box.innerHTML="";if(s.empty){box.textContent="Payment History नाही.";return}const arr=[];s.forEach(d=>arr.push(d.data()));arr.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));arr.forEach(x=>{const c=document.createElement("div");c.className="request";c.textContent="₹"+money(x.amount)+" | "+(x.userName||x.username||x.userEmail||x.userId||"")+" | "+(x.marketName||"")+" | "+(x.itemName||"")+" | "+(x.status||"");box.append(c)})}catch(e){box.textContent=failText(e)}};
 </script>
 </body>
-</html>   
+</html>  
