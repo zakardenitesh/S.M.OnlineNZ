@@ -196,7 +196,7 @@ if ("serviceWorker" in navigator && "Notification" in window) {
 
 const ADMIN_UID="gOmc0VeiakVc6aKikc7Km2uw1Du2";
 const MARKET_COUNT=16;
-let currentUser=null,isAdmin=false,marketNames={},marketValues={},selectedMarket="1",selectedPage="1",selectedCategory="",adminCategories=[];
+let currentUser=null,isAdmin=false,marketNames={},marketValues={},pageNames={1:"Page 1",2:"Page 2",3:"Page 3",4:"Page 4"},selectedMarket="1",selectedPage="1",selectedCategory="",adminCategories=[];
 const $=id=>document.getElementById(id);
 const usernameEmail=u=>String(u||"").trim().toLowerCase().replace(/\s+/g,"")+"@sm-online-nz.local";
 function msg(id,t){if($(id)){$(id).textContent=t;$(id).style.display="block"}}
@@ -226,15 +226,15 @@ window.showAuth=which=>{["authLogin","authCreate","authAdmin"].forEach(id=>$(id)
 window.hideAuth=()=>["authLogin","authCreate","authAdmin"].forEach(id=>$(id).classList.add("hidden"));
 window.createUser=async()=>{clearMsg("createMsg","createErr");const mobile=$("createMobile").value.trim(),username=$("createUsername").value.trim(),name=$("createName").value.trim(),password=$("createPassword").value,confirm=$("createConfirm").value;if(!mobile||!username||!name||!password||!confirm)return err("createErr","सर्व माहिती भरा.");if(!/^[a-zA-Z0-9_.-]{3,24}$/.test(username))return err("createErr","Username 3 ते 24 अक्षरे; English अक्षरे/अंक वापरा.");if(password.length<6)return err("createErr","Password किमान 6 अक्षरांचा असावा.");if(password!==confirm)return err("createErr","दोन्ही Password सारखे नाहीत.");const key=username.toLowerCase();try{const usernameRef=doc(db,"usernames",key),old=await getDoc(usernameRef);if(old.exists())return err("createErr","हा Username आधीच घेतलेला आहे.");const credential=await createUserWithEmailAndPassword(auth,usernameEmail(username),password);await setDoc(usernameRef,{uid:credential.user.uid,username:key,createdAt:serverTimestamp()});await setDoc(doc(db,"users",credential.user.uid),{uid:credential.user.uid,username:key,name,mobile,wallet:0,createdAt:serverTimestamp()},{merge:true});currentUser=credential.user;isAdmin=currentUser.uid===ADMIN_UID;await loadSettings();await loadWallet();msg("createMsg","Account तयार झाले. Login सुरू होत आहे.");setTimeout(()=>openPage("page2"),600)}catch(e){console.error(e);err("createErr",failText(e))}};
 window.userLogin=async()=>{clearMsg("loginMsg","loginErr");const username=$("loginUsername").value.trim(),password=$("loginPassword").value;if(!username||!password)return err("loginErr","Username आणि Password भरा.");try{const c=await signInWithEmailAndPassword(auth,usernameEmail(username),password);currentUser=c.user;isAdmin=currentUser.uid===ADMIN_UID;await loadSettings();await loadWallet();await loadMyRequests();msg("loginMsg","Login झाले.");setTimeout(()=>openPage("page2"),350)}catch(e){console.error(e);err("loginErr",failText(e))}};
-window.adminLogin=async()=>{clearMsg("adminMsg","adminErr");const email=$("adminEmail").value.trim(),password=$("adminPassword").value;if(!email||!password)return err("adminErr","Admin Email आणि Password भरा.");try{const c=await signInWithEmailAndPassword(auth,email,password);if(c.user.uid!==ADMIN_UID){await signOut(auth);currentUser=null;isAdmin=false;return err("adminErr","Login झाले, पण हा UID Admin UID शी जुळत नाही. Firebase Authentication → Users मधील Admin UID तपासा.")}currentUser=c.user;isAdmin=true;await loadSettings();await loadMarkets();openPage("adminPanel");await renderAdminMarkets();await renderAdminCategories();await loadAdminRequests();await loadAdminPayments();msg("adminMsg","Admin Login झाले.")}catch(e){console.error(e);err("adminErr",failText(e)+" (Code: "+(e.code||"unknown")+")")}};
+window.adminLogin=async()=>{clearMsg("adminMsg","adminErr");const email=$("adminEmail").value.trim(),password=$("adminPassword").value;if(!email||!password)return err("adminErr","Admin Email आणि Password भरा.");try{const c=await signInWithEmailAndPassword(auth,email,password);if(c.user.uid!==ADMIN_UID){await signOut(auth);currentUser=null;isAdmin=false;return err("adminErr","Login झाले, पण हा UID Admin UID शी जुळत नाही. Firebase Authentication → Users मधील Admin UID तपासा.")}currentUser=c.user;isAdmin=true;await loadSettings();await loadPageNames();await loadMarkets();openPage("adminPanel");await renderAdminMarkets();await renderAdminCategories();await loadAdminRequests();await loadAdminPayments();msg("adminMsg","Admin Login झाले.")}catch(e){console.error(e);err("adminErr",failText(e)+" (Code: "+(e.code||"unknown")+")")}};
 window.logout=async()=>{try{await signOut(auth)}catch(e){}currentUser=null;isAdmin=false;openPage("page1");hideAuth()};
 onAuthStateChanged(auth,async user=>{currentUser=user;isAdmin=!!user&&user.uid===ADMIN_UID;if(user){await loadSettings();await loadWallet();if(isAdmin){await loadMarkets();}}});
-async function loadSettings(){try{const s=await getDoc(doc(db,"settings","main"));if(!s.exists())return;const d=s.data();if(d.appName){$("brandName").textContent=d.appName;$("homeBrand").textContent=d.appName;$("landingTitle").textContent=d.appName;document.title=d.appName;$("setAppName").value=d.appName}if(d.appPhoto){$("appPhoto").src=d.appPhoto;$("appPhoto").classList.remove("hidden")}if(d.infoText)$("infoText").textContent=d.infoText;if(d.whatsapp){$("walletWhatsapp").textContent="WhatsApp: "+d.whatsapp;$("setWhatsApp").value=d.whatsapp}if(d.scannerPhoto){$("walletQR").src=d.scannerPhoto;$("walletQR").classList.remove("hidden")}marketNames=d.marketNames||marketNames;marketValues=d.marketValues||marketValues;renderMarkets();if(isAdmin)renderAdminMarkets()}catch(e){console.error("Settings",e)}}
+async function loadSettings(){try{const s=await getDoc(doc(db,"settings","main"));if(!s.exists())return;const d=s.data(); pageNames=d.pageNames||pageNames;if(d.appName){$("brandName").textContent=d.appName;$("homeBrand").textContent=d.appName;$("landingTitle").textContent=d.appName;document.title=d.appName;$("setAppName").value=d.appName}if(d.appPhoto){$("appPhoto").src=d.appPhoto;$("appPhoto").classList.remove("hidden")}if(d.infoText)$("infoText").textContent=d.infoText;if(d.whatsapp){$("walletWhatsapp").textContent="WhatsApp: "+d.whatsapp;$("setWhatsApp").value=d.whatsapp}if(d.scannerPhoto){$("walletQR").src=d.scannerPhoto;$("walletQR").classList.remove("hidden")}marketNames=d.marketNames||marketNames;marketValues=d.marketValues||marketValues;renderMarkets();if(isAdmin)renderAdminMarkets()}catch(e){console.error("Settings",e)}}
 function defaults(){for(let i=1;i<=MARKET_COUNT;i++){if(!marketNames[i])marketNames[i]="Market "+i;if(marketValues[i]===undefined)marketValues[i]=""}}
 async function loadMarkets(){try{const s=await getDoc(doc(db,"settings","main"));if(s.exists()){const d=s.data();marketNames=d.marketNames||marketNames;marketValues=d.marketValues||marketValues}defaults();renderMarkets();if(isAdmin)renderAdminMarkets()}catch(e){console.error(e);defaults();renderMarkets()}}
 function marketIsVisible(i){return i>=1&&i<=MARKET_COUNT}
 function renderMarkets(){defaults();const box=$("marketGrid");if(!box)return;box.innerHTML="";for(let i=1;i<=MARKET_COUNT;i++){if(!marketIsVisible(i))continue;const card=document.createElement("div");card.className="market";const top=document.createElement("div");top.className="marketTop";const info=document.createElement("div");const name=document.createElement("div");name.className="marketName";name.textContent=marketNames[i];const val=document.createElement("div");val.className="marketValue";val.textContent=marketValues[i]||"—";const status=document.createElement("span");status.className="marketStatus open";status.textContent="● Open";info.append(name,val,status);const play=document.createElement("button");play.className="gold play";play.textContent="▶ Play";play.onclick=()=>openMarket(String(i));top.append(info,play);const bottom=document.createElement("div");bottom.className="marketBottom";bottom.innerHTML="<span>◷ Open: 09:00 AM</span><span>◷ Close: 11:00 PM</span>";card.append(top,bottom);box.append(card)}}
-window.openMarket=async id=>{selectedMarket=String(id);$("marketTitle").textContent=marketNames[id]||"Market";$("marketInfo").textContent=marketValues[id]||"";$("marketPages").innerHTML="";$("categoryPanel").classList.add("hidden");$("payPanel").classList.add("hidden");for(let p=1;p<=4;p++){const b=document.createElement("button");b.className="gold";b.textContent="Page "+p;b.onclick=()=>loadCategories(id,String(p));$("marketPages").append(b)}openPage("marketPage")};
+window.openMarket=async id=>{selectedMarket=String(id);$("marketTitle").textContent=marketNames[id]||"Market";$("marketInfo").textContent=marketValues[id]||"";$("marketPages").innerHTML="";$("categoryPanel").classList.add("hidden");$("payPanel").classList.add("hidden");for(let p=1;p<=4;p++){const b=document.createElement("button");b.className="gold";b.textContent=pageNames[p]||("Page "+p);b.onclick=()=>loadCategories(id,String(p));$("marketPages").append(b)}openPage("marketPage")};
 async function loadCategories(m,p){selectedMarket=String(m);selectedPage=String(p);$("categoryTitle").textContent=(marketNames[m]||"Market")+" — Page "+p;$("categoryPanel").classList.remove("hidden");$("categoryList").textContent="Loading...";$("payPanel").classList.add("hidden");try{let s=await getDoc(doc(db,"marketPages",m+"_page"+p));if(!s.exists())s=await getDoc(doc(db,"marketPages",m+"_open_page"+p));const data=s.exists()?s.data():{};const cats=Array.isArray(data.categories)?data.categories:[];$("categoryList").innerHTML="";if(!cats.length){$("categoryList").textContent="या Page मध्ये Category नाही.";return}cats.forEach(n=>{const b=document.createElement("button");b.className="category";const label=document.createElement("b");label.textContent=n;const pay=document.createElement("span");pay.className="tag";pay.textContent="Pay";b.append(label,pay);b.onclick=()=>{selectedCategory=String(n);$("selectedCategory").textContent=selectedCategory;$("payAmount").value="";clearMsg("payMsg","payErr");$("payPanel").classList.remove("hidden")};$("categoryList").append(b)})}catch(e){$("categoryList").textContent=failText(e)}}
 
 window.payCategory = async () => {
@@ -323,6 +323,47 @@ window.loadAdminRequests=async()=>{if(!isAdmin)return;for(const id of ["adminRec
 function renderRequests(items,id){const box=$(id);box.innerHTML="";if(!items.length){box.textContent="Request नाही.";return}items.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)).forEach(x=>{const c=document.createElement("div");c.className="request";const p=document.createElement("p");p.textContent=(x.type||"Recharge")+" ₹"+money(x.amount)+" — "+(x.status||"Pending");c.append(p);const details=document.createElement("p");details.className="small";details.textContent="User: "+(x.userName||x.username||x.userEmail||x.userId||"")+" | "+(x.transactionId?"UTR: "+x.transactionId:"UPI: "+(x.upiId||""));c.append(details);if(x.status==="Pending"){const row=document.createElement("div");row.className="btnrow";const a=document.createElement("button");a.className="green";a.textContent="Approve";a.onclick=()=>processRequest(x,true);const r=document.createElement("button");r.className="red";r.textContent="Reject";r.onclick=()=>processRequest(x,false);row.append(a,r);c.append(row)}box.append(c)})}
 async function processRequest(x,approve){if(!isAdmin)return;try{const req=doc(db,"walletRequests",x.id);if(x.type==="Withdrawal"&&approve){await runTransaction(db,async tx=>{const rs=await tx.get(req);if(!rs.exists()||rs.data().status!=="Pending")throw new Error("Request आधीच Process झाली आहे.");const ur=doc(db,"users",x.userId),us=await tx.get(ur);const bal=us.exists()?Number(us.data().wallet||0):0;if(bal<Number(x.amount))throw new Error("User Wallet मध्ये पुरेशी रक्कम नाही.");tx.update(ur,{wallet:bal-Number(x.amount),updatedAt:serverTimestamp()});tx.update(req,{status:"Approved",processedAt:serverTimestamp()})})}else if(x.type!=="Withdrawal"&&approve){await runTransaction(db,async tx=>{const rs=await tx.get(req);if(!rs.exists()||rs.data().status!=="Pending")throw new Error("Request आधीच Process झाली आहे.");const ur=doc(db,"users",x.userId),us=await tx.get(ur);const bal=us.exists()?Number(us.data().wallet||0):0;tx.set(ur,{wallet:bal+Number(x.amount),updatedAt:serverTimestamp()},{merge:true});tx.update(req,{status:"Approved",processedAt:serverTimestamp()})})}else{await updateDoc(req,{status:"Rejected",processedAt:serverTimestamp()})}await loadAdminRequests();alert(approve?"Request Approved.":"Request Rejected.");}catch(e){alert("Process झाले नाही: "+failText(e))}}
 window.loadAdminPayments=async()=>{if(!isAdmin)return;const box=$("adminPayments");box.textContent="Loading...";try{const s=await getDocs(collection(db,"payments"));box.innerHTML="";if(s.empty){box.textContent="Payment History नाही.";return}const arr=[];s.forEach(d=>arr.push(d.data()));arr.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));arr.forEach(x=>{const c=document.createElement("div");c.className="request";c.textContent="₹"+money(x.amount)+" | "+(x.userName||x.username||x.userEmail||x.userId||"")+" | "+(x.marketName||"")+" | "+(x.itemName||"")+" | "+(x.status||"");box.append(c)})}catch(e){box.textContent=failText(e)}};
+
+window.savePageNames=async()=>{
+  if(!isAdmin)return alert("फक्त Admin.");
+  clearMsg("pageNamesMsg","pageNamesErr");
+
+  const names={
+    1:$("pageName1").value.trim()||"Page 1",
+    2:$("pageName2").value.trim()||"Page 2",
+    3:$("pageName3").value.trim()||"Page 3",
+    4:$("pageName4").value.trim()||"Page 4"
+  };
+
+  try{
+    await setDoc(doc(db,"settings","main"),{
+      pageNames:names,
+      updatedAt:serverTimestamp()
+    },{merge:true});
+
+    pageNames=names;
+    msg("pageNamesMsg","चारही Page Names सेव्ह झाली.");
+  }catch(e){
+    console.error("Page Names Error:",e);
+    err("pageNamesErr",failText(e));
+  }
+};
+
+async function loadPageNames(){
+  try{
+    const s=await getDoc(doc(db,"settings","main"));
+    if(!s.exists())return;
+
+    pageNames=s.data().pageNames||pageNames;
+
+    for(let i=1;i<=4;i++){
+      $("pageName"+i).value=pageNames[i]||"";
+    }
+  }catch(e){
+    console.error("Load Page Names:",e);
+  }
+}
+
 </script>
 </body>
 </html>  
