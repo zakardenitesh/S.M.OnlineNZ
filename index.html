@@ -307,7 +307,74 @@ window.payCategory = async () => {
 
 async function loadWallet(){if(!currentUser)return;try{const s=await getDoc(doc(db,"users",currentUser.uid));const b=s.exists()?Number(s.data().wallet||0):0;["homeBalance","walletBalance","historyBalance"].forEach(id=>{if($(id))$(id).textContent=money(b)})}catch(e){console.error(e)}}
 window.submitRecharge=async()=>{clearMsg("rechargeMsg","rechargeErr");if(!currentUser)return err("rechargeErr","आधी Login करा.");const amount=Number($("rechargeAmount").value),txn=$("rechargeTxn").value.trim();if(amount<200)return err("rechargeErr","किमान Recharge ₹200 आहे.");if(!txn)return err("rechargeErr","Transaction ID / UTR भरा.");try{const u=await getDoc(doc(db,"users",currentUser.uid));await addDoc(collection(db,"walletRequests"),{userId:currentUser.uid,username:u.exists()?u.data().username:"",userName:u.exists()?u.data().name:"",userEmail:currentUser.email||"",amount,transactionId:txn,status:"Pending",type:"Recharge",createdAt:serverTimestamp()});msg("rechargeMsg","Recharge Request पाठवली. Admin approval नंतर Wallet मध्ये रक्कम जमा होईल.");$("rechargeAmount").value="";$("rechargeTxn").value="";await loadMyRequests()}catch(e){console.error(e);err("rechargeErr",failText(e))}};
-window.submitWithdrawal=async()=>{clearMsg("withdrawMsg","withdrawErr");if(!currentUser)return err("withdrawErr","आधी Login करा.");const amount=Number($("withdrawAmount").value),upi=$("withdrawUPI").value.trim();if(!Number.isFinite(amount)||amount<500)return err("withdrawErr","किमान Withdrawal ₹500 आहे.");if(!upi)return err("withdrawErr","UPI ID भरा.");try{const u=await getDoc(doc(db,"users",currentUser.uid));await addDoc(collection(db,"walletRequests"),{userId:currentUser.uid,username:u.exists()?u.data().username:"",userName:u.exists()?u.data().name:"",userEmail:currentUser.email||"",amount,upiId:upi,status:"Pending",type:"Withdrawal",createdAt:serverTimestamp()});msg("withdrawMsg","Withdrawal Request Admin कडे पाठवली.");$("withdrawAmount").value="";$("withdrawUPI").value="";await loadMyRequests()}catch(e){console.error(e);err("withdrawErr",failText(e))}};
+
+window.submitWithdrawal=async()=>{
+  clearMsg("withdrawMsg","withdrawErr");
+
+  if(!currentUser)
+    return err("withdrawErr","आधी Login करा.");
+
+  const amount=Number($("withdrawAmount").value);
+  const upi=$("withdrawUPI").value.trim();
+
+  if(!Number.isFinite(amount)||amount<500)
+    return err("withdrawErr","किमान Withdrawal ₹500 आहे.");
+
+  if(!upi)
+    return err("withdrawErr","UPI ID भरा.");
+
+  try{
+    const uref=doc(db,"users",currentUser.uid);
+    const reqRef=doc(collection(db,"walletRequests"));
+
+    await runTransaction(db,async(tx)=>{
+      const us=await tx.get(uref);
+
+      if(!us.exists())
+        throw new Error("User profile सापडला नाही.");
+
+      const userData=us.data();
+      const balance=Number(userData.wallet||0);
+
+      if(balance<amount)
+        throw new Error("Wallet Balance कमी आहे.");
+
+      const newBalance=balance-amount;
+
+      tx.update(uref,{
+        wallet:newBalance,
+        updatedAt:serverTimestamp()
+      });
+
+      tx.set(reqRef,{
+        userId:currentUser.uid,
+        username:userData.username||"",
+        userName:userData.name||"",
+        userEmail:currentUser.email||"",
+        amount,
+        upiId:upi,
+        walletBefore:balance,
+        walletAfter:newBalance,
+        deductionApplied:true,
+        refunded:false,
+        status:"Pending",
+        type:"Withdrawal",
+        createdAt:serverTimestamp()
+      });
+    });
+
+    msg("withdrawMsg","Withdrawal Request पाठवली. ₹"+amount+" Demo Wallet मधून कमी झाले.");
+    $("withdrawAmount").value="";
+    $("withdrawUPI").value="";
+    await loadWallet();
+    await loadMyRequests();
+
+  }catch(e){
+    console.error("Withdrawal Error:",e);
+    err("withdrawErr",failText(e));
+  }
+};
+
 async function loadMyRequests(){if(!currentUser)return;try{const s=await getDocs(query(collection(db,"walletRequests"),where("userId","==",currentUser.uid)));const box=$("myRequests");box.innerHTML="";if(s.empty){box.textContent="अजून Request नाही.";return}s.forEach(d=>{const x=d.data(),c=document.createElement("div");c.className="request";c.textContent=(x.type||"Recharge")+" ₹"+money(x.amount)+" — "+(x.status||"Pending")+(x.transactionId?" | UTR: "+x.transactionId:"");box.append(c)})}catch(e){$("myRequests").textContent=failText(e)}}
 window.loadHistory=async()=>{if(!currentUser)return;await loadWallet();const targets=[["payments","userPayments","Payment History"],["recharges","userRecharges","Recharge History"],["withdrawals","userWithdrawals","Withdrawal History"]];targets.forEach(([a,id])=>$(id).innerHTML="Loading...");try{const [ps,rs]=await Promise.all([getDocs(query(collection(db,"payments"),where("userId","==",currentUser.uid))),getDocs(query(collection(db,"walletRequests"),where("userId","==",currentUser.uid)))]);const paymentBox=$("userPayments"),catBox=$("userCategoryHistory");paymentBox.innerHTML="";catBox.innerHTML="";if(ps.empty){paymentBox.textContent="अजून Payment नाही.";catBox.textContent="अजून Category निवडलेली नाही."}ps.forEach(d=>{const x=d.data(),c=document.createElement("div");c.className="request";c.textContent=(x.marketName||"Market")+" / Page "+(x.page||"")+" / "+(x.itemName||"")+" — ₹"+money(x.amount)+" — "+(x.status||"");paymentBox.append(c);catBox.append(c.cloneNode(true))});const recharge=$("userRecharges"),withdraw=$("userWithdrawals");recharge.innerHTML="";withdraw.innerHTML="";let nr=0,nw=0;rs.forEach(d=>{const x=d.data(),c=document.createElement("div");c.className="request";c.textContent="₹"+money(x.amount)+" — "+(x.status||"Pending")+(x.transactionId?" | UTR: "+x.transactionId:"");if(x.type==="Withdrawal"){withdraw.append(c);nw++}else{recharge.append(c);nr++}});if(!nr)recharge.textContent="Recharge History नाही.";if(!nw)withdraw.textContent="Withdrawal History नाही."}catch(e){console.error(e)}};
 window.contactWhatsApp=async()=>{try{const s=await getDoc(doc(db,"settings","main"));const n=s.exists()?String(s.data().whatsapp||""):"";const digits=n.replace(/\D/g,"");if(digits)location.href="https://wa.me/"+digits;else alert("Admin ने WhatsApp Number सेट केलेला नाही.")}catch(e){alert("WhatsApp Number मिळाला नाही.")}};
@@ -321,7 +388,141 @@ window.addAdminCategory=()=>appendAdminCategory("");
 window.saveAdminCategories=async()=>{if(!isAdmin)return alert("फक्त Admin.");clearMsg("categoriesMsg","categoriesErr");const m=$("adminMarketSelect").value||"1",p=$("adminPageSelect").value||"1";const categories=[...document.querySelectorAll(".adminCategory")].map(x=>x.value.trim()).filter(Boolean);try{await setDoc(doc(db,"marketPages",m+"_page"+p),{categories,updatedAt:serverTimestamp()},{merge:true});msg("categoriesMsg","Categories सेव्ह झाल्या.");if(selectedMarket===m&&selectedPage===p)await loadCategories(m,p)}catch(e){err("categoriesErr",failText(e))}};
 window.loadAdminRequests=async()=>{if(!isAdmin)return;for(const id of ["adminRechargeRequests","adminWithdrawalRequests"])$(id).textContent="Loading...";try{const s=await getDocs(collection(db,"walletRequests"));const rec=[],wd=[];s.forEach(d=>{const x={id:d.id,...d.data()};(x.type==="Withdrawal"?wd:rec).push(x)});renderRequests(rec,"adminRechargeRequests");renderRequests(wd,"adminWithdrawalRequests")}catch(e){$("adminRechargeRequests").textContent=failText(e);$("adminWithdrawalRequests").textContent=failText(e)}};
 function renderRequests(items,id){const box=$(id);box.innerHTML="";if(!items.length){box.textContent="Request नाही.";return}items.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)).forEach(x=>{const c=document.createElement("div");c.className="request";const p=document.createElement("p");p.textContent=(x.type||"Recharge")+" ₹"+money(x.amount)+" — "+(x.status||"Pending");c.append(p);const details=document.createElement("p");details.className="small";details.textContent="User: "+(x.userName||x.username||x.userEmail||x.userId||"")+" | "+(x.transactionId?"UTR: "+x.transactionId:"UPI: "+(x.upiId||""));c.append(details);if(x.status==="Pending"){const row=document.createElement("div");row.className="btnrow";const a=document.createElement("button");a.className="green";a.textContent="Approve";a.onclick=()=>processRequest(x,true);const r=document.createElement("button");r.className="red";r.textContent="Reject";r.onclick=()=>processRequest(x,false);row.append(a,r);c.append(row)}box.append(c)})}
-async function processRequest(x,approve){if(!isAdmin)return;try{const req=doc(db,"walletRequests",x.id);if(x.type==="Withdrawal"&&approve){await runTransaction(db,async tx=>{const rs=await tx.get(req);if(!rs.exists()||rs.data().status!=="Pending")throw new Error("Request आधीच Process झाली आहे.");const ur=doc(db,"users",x.userId),us=await tx.get(ur);const bal=us.exists()?Number(us.data().wallet||0):0;if(bal<Number(x.amount))throw new Error("User Wallet मध्ये पुरेशी रक्कम नाही.");tx.update(ur,{wallet:bal-Number(x.amount),updatedAt:serverTimestamp()});tx.update(req,{status:"Approved",processedAt:serverTimestamp()})})}else if(x.type!=="Withdrawal"&&approve){await runTransaction(db,async tx=>{const rs=await tx.get(req);if(!rs.exists()||rs.data().status!=="Pending")throw new Error("Request आधीच Process झाली आहे.");const ur=doc(db,"users",x.userId),us=await tx.get(ur);const bal=us.exists()?Number(us.data().wallet||0):0;tx.set(ur,{wallet:bal+Number(x.amount),updatedAt:serverTimestamp()},{merge:true});tx.update(req,{status:"Approved",processedAt:serverTimestamp()})})}else{await updateDoc(req,{status:"Rejected",processedAt:serverTimestamp()})}await loadAdminRequests();alert(approve?"Request Approved.":"Request Rejected.");}catch(e){alert("Process झाले नाही: "+failText(e))}}
+
+async function processRequest(x, approve) {
+  if (!isAdmin) return;
+
+  try {
+    const reqRef = doc(db, "walletRequests", x.id);
+
+    await runTransaction(db, async (tx) => {
+      const rs = await tx.get(reqRef);
+
+      if (!rs.exists()) {
+        throw new Error("Request सापडली नाही.");
+      }
+
+      const requestData = rs.data();
+
+      if (requestData.status !== "Pending") {
+        throw new Error("ही Request आधीच Process झाली आहे.");
+      }
+
+      const type = requestData.type;
+      const amount = Number(requestData.amount);
+      const userId = requestData.userId;
+
+      if (!Number.isFinite(amount) || amount <= 0) {
+        throw new Error("Request ची रक्कम चुकीची आहे.");
+      }
+
+      if (type !== "Withdrawal" && type !== "Recharge") {
+        throw new Error("Request Type चुकीचा आहे.");
+      }
+
+      let userRef = null;
+      let balance = 0;
+      let needsUser = false;
+      let refund = false;
+      let deductLegacy = false;
+
+      if (type === "Recharge" && approve) {
+        needsUser = true;
+      }
+
+      if (type === "Withdrawal" && approve &&
+          requestData.deductionApplied !== true) {
+        needsUser = true;
+        deductLegacy = true;
+      }
+
+      if (type === "Withdrawal" && !approve &&
+          requestData.deductionApplied === true &&
+          requestData.refunded !== true) {
+        needsUser = true;
+        refund = true;
+      }
+
+      if (needsUser) {
+        if (!userId) {
+          throw new Error("User ID सापडला नाही.");
+        }
+
+        userRef = doc(db, "users", userId);
+        const userSnap = await tx.get(userRef);
+
+        if (!userSnap.exists()) {
+          throw new Error("User Profile सापडला नाही.");
+        }
+
+        balance = Number(userSnap.data().wallet || 0);
+
+        if (!Number.isFinite(balance) || balance < 0) {
+          throw new Error("Wallet Balance चुकीचा आहे.");
+        }
+      }
+
+      if (type === "Recharge" && approve) {
+        tx.update(userRef, {
+          wallet: balance + amount,
+          updatedAt: serverTimestamp()
+        });
+
+        tx.update(reqRef, {
+          status: "Approved",
+          processedAt: serverTimestamp()
+        });
+
+      } else if (type === "Withdrawal" && approve) {
+
+        if (deductLegacy) {
+          if (balance < amount) {
+            throw new Error("User Demo Wallet मध्ये पुरेशी रक्कम नाही.");
+          }
+
+          tx.update(userRef, {
+            wallet: balance - amount,
+            updatedAt: serverTimestamp()
+          });
+        }
+
+        tx.update(reqRef, {
+          status: "Approved",
+          processedAt: serverTimestamp()
+        });
+
+      } else if (type === "Withdrawal" && !approve) {
+
+        if (refund) {
+          tx.update(userRef, {
+            wallet: balance + amount,
+            updatedAt: serverTimestamp()
+          });
+        }
+
+        tx.update(reqRef, {
+          status: "Rejected",
+          refunded: refund || requestData.refunded === true,
+          processedAt: serverTimestamp()
+        });
+
+      } else {
+        tx.update(reqRef, {
+          status: "Rejected",
+          processedAt: serverTimestamp()
+        });
+      }
+    });
+
+    await loadAdminRequests();
+    alert(approve ? "Request Approved." : "Request Rejected.");
+
+  } catch (e) {
+    console.error("Process Request Error:", e);
+    alert("Process झाले नाही: " + failText(e));
+  }
+}
+
 window.loadAdminPayments=async()=>{if(!isAdmin)return;const box=$("adminPayments");box.textContent="Loading...";try{const s=await getDocs(collection(db,"payments"));box.innerHTML="";if(s.empty){box.textContent="Payment History नाही.";return}const arr=[];s.forEach(d=>arr.push(d.data()));arr.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));arr.forEach(x=>{const c=document.createElement("div");c.className="request";c.textContent="₹"+money(x.amount)+" | "+(x.userName||x.username||x.userEmail||x.userId||"")+" | "+(x.marketName||"")+" | "+(x.itemName||"")+" | "+(x.status||"");box.append(c)})}catch(e){box.textContent=failText(e)}};
 
 window.savePageNames=async()=>{
