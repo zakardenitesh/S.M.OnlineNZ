@@ -162,7 +162,30 @@ input,select,textarea{width:100%;border:1px solid #d5d0c5;border-radius:11px;pad
 </div><h3>Market Categories</h3><label>Market</label><select id="adminMarketSelect" onchange="renderAdminCategories()"></select><label>Page</label><select id="adminPageSelect" onchange="renderAdminCategories()"><option value="1"> page 1</option><option value="2">Page 2</option><option value="3">Page 3</option><option value="4">Page 4</option></select><div id="adminCategories"></div><button class="btnrow full gold" onclick="addAdminCategory()">+ Add Category</button><button class="full dark" onclick="saveAdminCategories()">Save Categories</button><div id="categoriesMsg" class="msg"></div><div id="categoriesErr" class="err"></div></div>
   <div class="adminSection"><h3>Recharge Requests</h3><button class="full gold" onclick="loadAdminRequests()">Refresh Requests</button><div id="adminRechargeRequests"></div></div>
   <div class="adminSection"><h3>Withdrawal Requests</h3><button class="full gold" onclick="loadAdminRequests()">Refresh Requests</button><div id="adminWithdrawalRequests"></div></div>
-  <div class="adminSection"><h3>All Payment History</h3><button class="full gold" onclick="loadAdminPayments()">Refresh Payments</button><div id="adminPayments"></div></div>
+  
+<div class="adminSection">
+  <h3>🔔 Send Notification to All Users</h3>
+
+  <label>Notification Title</label>
+  <input id="pushTitle" type="text" placeholder="उदा. SM.OnlineNZ नवीन सूचना">
+
+  <label>Notification Message</label>
+  <textarea id="pushBody" rows="4" placeholder="सर्व User साठी संदेश लिहा..."></textarea>
+
+  <label>Notification Link (Optional)</label>
+  <input id="pushUrl" type="url" placeholder="रिकामे ठेवल्यास सध्याचे App पेज उघडेल">
+
+  <button class="full gold" id="sendPushBtn" onclick="sendBroadcastNotification()">
+    🔔 सर्व User ना Notification पाठवा
+  </button>
+
+  <div id="pushMsg" class="msg"></div>
+  <div id="pushErr" class="err"></div>
+
+  <p class="small">Notification सुरू केलेल्या सर्व Users ना ही सूचना पाठवली जाईल.</p>
+</div>
+
+<div class="adminSection"><h3>All Payment History</h3><button class="full gold" onclick="loadAdminPayments()">Refresh Payments</button><div id="adminPayments"></div></div>
   <div class="btnrow"><button class="gray" onclick="openPage('page2')">Back to App</button><button class="red" onclick="logout()">Admin Logout</button></div>
 </div></section>
 
@@ -576,6 +599,71 @@ async function processRequest(x, approve) {
     alert("Process झाले नाही: " + failText(e));
   }
 }
+
+window.sendBroadcastNotification = async () => {
+  clearMsg("pushMsg", "pushErr");
+
+  if (!currentUser || !isAdmin) {
+    return err("pushErr", "फक्त Admin Notification पाठवू शकतो.");
+  }
+
+  const title = $("pushTitle").value.trim();
+  const body = $("pushBody").value.trim();
+  const url = $("pushUrl").value.trim() ||
+    (location.origin + location.pathname);
+
+  if (!title || !body) {
+    return err("pushErr", "Title आणि Message दोन्ही भरा.");
+  }
+
+  const btn = $("sendPushBtn");
+  btn.disabled = true;
+  btn.textContent = "Notification पाठवत आहे...";
+
+  try {
+    const idToken = await currentUser.getIdToken(true);
+
+    const response = await fetch(
+      "https://sm-online-nz-push.niteshzakarde.workers.dev",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + idToken
+        },
+        body: JSON.stringify({
+          title: title,
+          body: body,
+          url: url
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || "Notification पाठवता आले नाही.");
+    }
+
+    msg(
+      "pushMsg",
+      "Notification प्रक्रिया पूर्ण झाली! एकूण Tokens: " +
+      result.total + " | पाठवले: " + result.sent +
+      " | अयशस्वी: " + result.failed
+    );
+
+    $("pushTitle").value = "";
+    $("pushBody").value = "";
+    $("pushUrl").value = "";
+
+  } catch (e) {
+    console.error("Push Notification Error:", e);
+    err("pushErr", "Notification पाठवता आले नाही: " + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "🔔 सर्व User ना Notification पाठवा";
+  }
+};
 
 window.loadAdminPayments=async()=>{if(!isAdmin)return;const box=$("adminPayments");box.textContent="Loading...";try{const s=await getDocs(collection(db,"payments"));box.innerHTML="";if(s.empty){box.textContent="Payment History नाही.";return}const arr=[];s.forEach(d=>arr.push(d.data()));arr.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));arr.forEach(x=>{const c=document.createElement("div");c.className="request";c.textContent="₹"+money(x.amount)+" | "+(x.userName||x.username||x.userEmail||x.userId||"")+" | "+(x.marketName||"")+" | "+(x.itemName||"")+" | "+(x.status||"");box.append(c)})}catch(e){box.textContent=failText(e)}};
 
