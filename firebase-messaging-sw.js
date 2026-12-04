@@ -1,3 +1,4 @@
+
 importScripts("https://www.gstatic.com/firebasejs/12.19.0/firebase-app-compat.js");
 importScripts("https://www.gstatic.com/firebasejs/12.19.0/firebase-messaging-compat.js");
 
@@ -23,6 +24,11 @@ messaging.onBackgroundMessage((payload) => {
       payload.notification?.body ||
       payload.data?.body ||
       "तुमच्यासाठी नवीन सूचना आहे.",
+
+    icon: "https://zakardenitesh.github.io/S.M.OnlineNZ/launchericon-512x512.png",
+
+    badge: "https://zakardenitesh.github.io/S.M.OnlineNZ/launchericon-512x512.png",
+
     data: {
       url: payload.data?.url || "./"
     }
