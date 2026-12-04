@@ -458,7 +458,97 @@ window.contactWhatsApp=async()=>{try{const s=await getDoc(doc(db,"settings","mai
 window.saveSetting=async(field,inputId)=>{if(!isAdmin)return alert("फक्त Admin.");clearMsg("settingsMsg","settingsErr");const value=$(inputId).value.trim();if(!value)return err("settingsErr","माहिती भरा.");try{await setDoc(doc(db,"settings","main"),{[field]:value},{merge:true});await loadSettings();msg("settingsMsg","Settings सेव्ह झाल्या.")}catch(e){err("settingsErr",failText(e))}};
 window.saveImageSetting=async(inputId,field)=>{if(!isAdmin)return alert("फक्त Admin.");clearMsg("settingsMsg","settingsErr");const f=$(inputId).files[0];if(!f)return err("settingsErr","Image निवडा.");if(f.size>900000)return err("settingsErr","Image 900 KB पेक्षा लहान ठेवा; Firestore मध्ये image सेव्ह होते.");const r=new FileReader();r.onload=async()=>{try{await setDoc(doc(db,"settings","main"),{[field]:r.result},{merge:true});await loadSettings();msg("settingsMsg","Image सेव्ह झाली.")}catch(e){err("settingsErr",failText(e))}};r.readAsDataURL(f)};
 window.renderAdminMarkets=async()=>{if(!isAdmin)return;defaults();const box=$("adminMarkets");box.innerHTML="";const sel=$("adminMarketSelect");sel.innerHTML="";for(let i=1;i<=MARKET_COUNT;i++){const opt=document.createElement("option");opt.value=String(i);opt.textContent=i+" — "+marketNames[i];sel.append(opt);const row=document.createElement("div");row.className="adminSection";const title=document.createElement("b");title.textContent="Market "+i;const name=document.createElement("input");name.id="marketName"+i;name.value=marketNames[i];name.placeholder="Market name";const val=document.createElement("input");val.id="marketValue"+i;val.value=marketValues[i]||"";val.placeholder="Box text / number";row.append(title,name,val);box.append(row)}};
-window.saveAllMarketNames=async()=>{if(!isAdmin)return alert("फक्त Admin.");clearMsg("marketsMsg","marketsErr");const names={},values={};for(let i=1;i<=MARKET_COUNT;i++){names[i]=$("marketName"+i).value.trim()||("Market "+i);values[i]=$("marketValue"+i).value.trim()}try{await setDoc(doc(db,"settings","main"),{marketNames:names,marketValues:values},{merge:true});marketNames=names;marketValues=values;await renderAdminMarkets();renderMarkets();msg("marketsMsg","16 मार्केटची माहिती सेव्ह झाली.")}catch(e){err("marketsErr",failText(e))}};
+window.saveAllMarketNames = async () => {
+  if (!isAdmin) return alert("फक्त Admin.");
+
+  clearMsg("marketsMsg", "marketsErr");
+
+  const names = {};
+  const values = {};
+  const changedMarkets = [];
+
+  for (let i = 1; i <= MARKET_COUNT; i++) {
+    names[i] = $("marketName" + i).value.trim() || ("Market " + i);
+    values[i] = $("marketValue" + i).value.trim();
+
+    const oldName = String(marketNames[i] || ("Market " + i));
+    const oldValue = String(marketValues[i] || "");
+
+    if (names[i] !== oldName || values[i] !== oldValue) {
+      changedMarkets.push({
+        name: names[i],
+        value: values[i]
+      });
+    }
+  }
+
+  try {
+    await setDoc(
+      doc(db, "settings", "main"),
+      {
+        marketNames: names,
+        marketValues: values,
+        updatedAt: serverTimestamp()
+      },
+      { merge: true }
+    );
+
+    marketNames = names;
+    marketValues = values;
+
+    await renderAdminMarkets();
+    renderMarkets();
+
+    if (changedMarkets.length === 0) {
+      msg("marketsMsg", "मार्केट माहिती सेव्ह झाली. नवीन बदल नसल्यामुळे Notification पाठवली नाही.");
+      return;
+    }
+
+    const notificationBody = changedMarkets.map(item =>
+      item.name + "\n" + (item.value || "नवीन अपडेट उपलब्ध")
+    ).join("\n\n");
+
+    const idToken = await currentUser.getIdToken(true);
+
+    const response = await fetch(
+      "https://sm-online-nz-push.niteshzakarde.workers.dev",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + idToken
+        },
+        body: JSON.stringify({
+          title: "SM.OnlineNZ",
+          body: notificationBody,
+          url: location.origin + location.pathname
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || "Notification पाठवता आली नाही.");
+    }
+
+    msg(
+      "marketsMsg",
+      "मार्केट सेव्ह झाले! Notification पाठवली. एकूण Tokens: " +
+      result.total + " | पाठवले: " + result.sent +
+      " | अयशस्वी: " + result.failed
+    );
+
+  } catch (e) {
+    console.error("Market Update / Notification Error:", e);
+
+    err(
+      "marketsErr",
+      "मार्केट सेव्ह किंवा Notification मध्ये अडचण: " +
+      (e.message || e)
+    );
+  }
+};
 window.renderAdminCategories=async()=>{if(!isAdmin)return;const m=$("adminMarketSelect").value||"1",p=$("adminPageSelect").value||"1",box=$("adminCategories");box.textContent="Loading...";try{let s=await getDoc(doc(db,"marketPages",m+"_page"+p));if(!s.exists())s=await getDoc(doc(db,"marketPages",m+"_open_page"+p));adminCategories=s.exists()&&Array.isArray(s.data().categories)?s.data().categories.map(String):[];box.innerHTML="";adminCategories.forEach((v,i)=>appendAdminCategory(v));}catch(e){box.textContent=failText(e)}};
 function appendAdminCategory(value=""){const row=document.createElement("div");row.className="row";const inp=document.createElement("input");inp.className="adminCategory";inp.value=value;inp.placeholder="Category name / value";const rem=document.createElement("button");rem.className="red";rem.textContent="Remove";rem.onclick=()=>row.remove();row.append(inp,rem);$("adminCategories").append(row)}
 window.addAdminCategory=()=>appendAdminCategory("");
