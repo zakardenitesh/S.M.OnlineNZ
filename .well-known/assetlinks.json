@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.zakardenitesh.twa",
+      "sha256_cert_fingerprints": [
+        "9A:A1:BC:9E:85:51:96:20:42:6F:37:6B:05:3D:6B:A6:2B:21:D6:3D:66:A9:F4:C5:D1:93:8D:7B:F4:7E:93:4A"
+      ]
+    }
+  }
+]
