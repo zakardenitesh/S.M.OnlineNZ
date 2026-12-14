@@ -25,9 +25,9 @@ messaging.onBackgroundMessage((payload) => {
       payload.data?.body ||
       "तुमच्यासाठी नवीन सूचना आहे.",
 
-    icon: "https://zakardenitesh.github.io/S.M.OnlineNZ/launchericon-512x512.png",
+    icon: "https://sm-online-nz.pages.dev/launchericon-512x512.png",
 
-    badge: "https://zakardenitesh.github.io/S.M.OnlineNZ/launchericon-512x512.png",
+    badge: "https://sm-online-nz.pages.dev/launchericon-512x512.png",
 
     data: {
       url: payload.data?.url || "./"
