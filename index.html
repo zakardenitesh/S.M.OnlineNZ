@@ -26,7 +26,83 @@ input,select,textarea{width:100%;border:1px solid #d5d0c5;border-radius:11px;pad
 .bottomnav{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;background:#fff;border-top:1px solid #eadfc3;margin:15px -13px -24px;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}.bottomnav button{background:transparent;padding:8px 2px;font-size:12px;color:#555;min-height:55px}.bottomnav button span{display:block;font-size:23px;margin-bottom:3px}.bottomnav button.active{color:#9a7100}
 .adminSection{background:#fff;border:1px solid #e4dfd4;border-radius:16px;padding:14px;margin:12px 0}.row{display:flex;gap:7px;align-items:center;margin:7px 0}.row input{flex:1;min-width:0}.row button{padding:10px;font-size:13px}.request{background:#fffdf7;border:1px solid #e7dfcc;border-radius:12px;padding:12px;margin:9px 0}.request p{margin:5px 0;overflow-wrap:anywhere}.tag{display:inline-block;border-radius:20px;background:#f5e9bd;padding:4px 9px;font-size:12px;font-weight:800}
 .appPhoto{width:100%;max-height:170px;object-fit:contain;display:block;margin:8px auto}.scanner{width:100%;max-width:360px;max-height:360px;object-fit:contain;display:block;margin:10px auto}
+/* MAIN MENU */
+.menuWrap{position:relative;margin:10px 0;z-index:10}
+.menuToggle{width:100%;background:#202020;color:#fff;text-align:left}
+.menuPanel{display:none;background:#fff;border:1px solid #ead9a9;border-radius:15px;padding:8px;margin-top:7px;box-shadow:0 4px 14px #0002}
+.menuPanel.show{display:block}
+.menuItem{width:100%;display:block;text-align:left;background:#fff8e8;color:#222;margin:4px 0;border:1px solid #ead9a9}
+.menuItem:active{background:#f2d37b}
+/* HOME TOP QUICK BAR */
+.homeQuickBar{
+  display:grid;
+  grid-template-columns:1fr 2fr;
+  gap:8px;
+  align-items:start;
+  margin:10px 0;
+  position:relative;
+  z-index:10;
+}
+.homeQuickBar .menuWrap{
+  margin:0;
+  min-width:0;
+}
+.homeQuickBar .menuToggle{
+  width:100%;
+  min-height:43px;
+  padding:9px 3px;
+  text-align:center;
+  border-radius:12px;
+  font-size:14px;
+}
+.homeQuickBar .topactions{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  margin:0;
+}
+.homeQuickBar .action{
+  min-height:43px;
+  padding:9px 3px;
+  border-radius:12px;
+  font-size:13px;
+}
+.homeQuickBar .action span{
+  display:inline;
+  font-size:17px;
+  margin:0 3px 0 0;
+}
 @media(min-width:600px){.page{padding:22px}.bottomnav{margin-left:-22px;margin-right:-22px}.marketTop{grid-template-columns:minmax(0,1fr) auto auto}.marketStatus{margin:0}}
+/* PANEL CHART */
+.panelChartRow{
+  display:grid;
+  grid-template-columns:85px repeat(7,minmax(0,1fr));
+  gap:3px;
+  width:100%;
+  overflow-x:auto;
+}
+.panelChartBox{
+  min-width:0;
+  min-height:58px;
+  border:1px solid #d8c99f;
+  border-radius:6px;
+  background:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:4px 2px;
+  font-weight:800;
+  overflow-wrap:anywhere;
+}
+.panelChartDate{
+  font-size:10px;
+  line-height:1.4;
+}
+.panelChartNumber{
+  font-size:15px;
+  color:#171717;
+}
 </style>
 </head>
 <body>
@@ -73,23 +149,77 @@ input,select,textarea{width:100%;border:1px solid #d5d0c5;border-radius:11px;pad
 
 <section id="page2" class="page"><div class="container">
   <div class="brand"><div class="brandMark">S</div><div id="homeBrand">SM.OnlineNZ</div></div>
-  <div class="balance">₹ <span id="homeBalance">0.00</span> <span class="small">Wallet Balance</span></div>
-  <div class="panel">
-  <h3>🔔 Notifications</h3>
-  <p class="small">नवीन सूचना मोबाईलवर मिळवण्यासाठी Notifications सुरू करा.</p>
-<button class="full gold" onclick="enableNotifications()">🔔 Notification सुरू करा</button>
-</div>
+  <!-- HOME TOP QUICK BAR -->
+<div class="homeQuickBar">
+
+  <div class="menuWrap">
+    <button class="menuToggle" onclick="toggleMainMenu()">
+      ☰ Menu
+    </button>
+
+    <div id="mainMenu" class="menuPanel">
+
+      <button class="menuItem" onclick="enableNotifications(); $('mainMenu').classList.remove('show')">
+        🔔 Notifications
+      </button>
+
+      <button class="menuItem" onclick="menuGo('page2')">
+        🏠 Home
+      </button>
+
+      <button class="menuItem" onclick="menuGo('profilePage')">
+        👤 My Profile
+      </button>
+
+      <button class="menuItem" onclick="menuGo('bankDetailsPage')">
+        🏦 My Bank Details
+      </button>
+
+      <button class="menuItem" onclick="menuGo('bidHistoryPage')">
+        📋 Bid History
+      </button>
+
+      <button class="menuItem" onclick="menuGo('withdrawHistoryPage')">
+        💰 Withdrawal History
+      </button>
+
+      <button class="menuItem" onclick="menuGo('rechargeHistoryPage')">
+        💳 Recharge History
+      </button>
+
+      <button class="menuItem" onclick="menuGo('gameRatePage')">
+        📊 Game Rate
+      </button>
+
+      <button class="menuItem" onclick="menuGo('winnerHistoryPage')">
+        🏆 Winner History
+      </button>
+
+      <button class="menuItem" onclick="contactWhatsApp(); $('mainMenu').classList.remove('show')">
+        ☏ WhatsApp Support
+      </button>
+
+    </div>
+  </div>
+
   <div class="topactions">
-  <button class="action" onclick="openFunds('deposit')">
-    <span>⇩</span>Deposit
-  </button>
-  <button class="action" onclick="openFunds('withdraw')">
-    <span>⇧</span>Withdraw
-  </button>
-  <button class="action" onclick="contactWhatsApp()">
-    <span>☏</span>WhatsApp
-  </button>
+    <button class="action" onclick="openFunds('deposit')">
+      <span>⇩</span>Deposit
+    </button>
+
+    <button class="action" onclick="openFunds('withdraw')">
+      <span>⇧</span>Withdraw
+    </button>
+  </div>
+
 </div>
+
+<div class="balance">
+  ₹ <span id="homeBalance">0.00</span>
+  <span class="small">Wallet Balance</span>
+</div>
+<!-- END EIGHT MAIN MENU -->
+  
   <h3 class="sectionTitle" style="text-align:left">Main Market — All 16 Markets</h3>
   <div id="marketGrid">Markets Loading...</div>
   <div class="btnrow"><button class="gray" onclick="logout()">Logout</button><button class="gold" onclick="openPage('page3');loadHistory()">Next → History</button></div>
@@ -109,21 +239,331 @@ input,select,textarea{width:100%;border:1px solid #d5d0c5;border-radius:11px;pad
   <div class="adminSection"><div class="sectionTitle">Recharge History</div><div id="userRecharges"></div></div>
   <div class="adminSection"><div class="sectionTitle">Withdrawal History</div><div id="userWithdrawals"></div></div>
   <div class="adminSection"><div class="sectionTitle">Selected Categories History</div><div id="userCategoryHistory"></div></div>
+  <div class="adminSection">
+  <div class="sectionTitle">My Bid History</div>
+  <div id="userBidHistory">अजून Bid नाही.</div>
+</div>
   <div class="adminSection"><h3>Password Restore</h3><p class="small">पासवर्ड विसरल्यास Admin शी संपर्क करा. सुरक्षिततेसाठी हा पेज थेट जुना पासवर्ड दाखवत नाही.</p><button class="full gold" onclick="contactWhatsApp()">Contact Support</button></div>
   <div class="btnrow"><button class="gray" onclick="openPage('page2')">← Back</button><button class="gold" onclick="openPage('walletPage')">Next → Wallet</button></div>
 </div></section>
+
+<!-- MY PROFILE PAGE -->
+<section id="profilePage" class="page">
+  <div class="container">
+    <h2>👤 My Profile</h2>
+
+    <div class="panel">
+      <h3>माझी माहिती</h3>
+
+      <div class="request">
+        <p><b>Name:</b></p>
+        <p id="profileName">Loading...</p>
+      </div>
+
+      <div class="request">
+        <p><b>Mobile Number:</b></p>
+        <p id="profileMobile">Loading...</p>
+      </div>
+
+      <div class="request">
+        <p><b>Username:</b></p>
+        <p id="profileUsername">Loading...</p>
+      </div>
+
+      <div class="request">
+        <p><b>User ID:</b></p>
+        <p id="profileUID">Loading...</p>
+      </div>
+
+      <div class="balance">
+        Wallet Balance: ₹<span id="profileBalance">0.00</span>
+      </div>
+    </div>
+
+    <button class="full gold" onclick="openPage('page2')">
+      ← Home वर जा
+    </button>
+  </div>
+</section>
+<!-- END MY PROFILE PAGE -->
+
+<!-- WINNER HISTORY PAGE -->
+<section id="winnerHistoryPage" class="page">
+  <div class="container">
+    <h2>🏆 Winner History</h2>
+
+    <div class="panel">
+      <h3>🏆 विजेत्यांची हिस्टरी</h3>
+      <p class="small">
+        येथे विजेत्यांची माहिती आणि निकाल दिसतील.
+      </p>
+      <div id="winnerHistoryList">
+        Winner History Loading...
+      </div>
+    </div>
+
+    <button class="full gold" onclick="openPage('page2')">
+      ← Home वर जा
+    </button>
+  </div>
+</section>
+<!-- END WINNER HISTORY PAGE -->
+<!-- BID HISTORY PAGE -->
+<section id="bidHistoryPage" class="page">
+  <div class="container">
+    <h2>📋 Bid History</h2>
+
+    <div class="panel">
+      <h3>📋 माझ्या सर्व Bids</h3>
+      <p class="small">
+        तुम्ही केलेल्या सर्व Bids ची माहिती येथे दिसेल.
+      </p>
+      <div id="bidHistoryList">
+        Bid History Loading...
+      </div>
+    </div>
+
+    <button class="full gold" onclick="openPage('page2')">
+      ← Home वर जा
+    </button>
+  </div>
+</section>
+<!-- END BID HISTORY PAGE -->
+
+<!-- WITHDRAWAL HISTORY PAGE -->
+<section id="withdrawHistoryPage" class="page">
+  <div class="container">
+    <h2>💰 Withdrawal History</h2>
+
+    <div class="panel">
+      <h3>माझे Withdrawal व्यवहार</h3>
+      <p class="small">
+        तुमच्या Withdrawal Requests आणि त्यांची स्थिती येथे दिसेल.
+      </p>
+      <div id="withdrawHistoryList">
+        Withdrawal History Loading...
+      </div>
+    </div>
+
+    <button class="full gold" onclick="openPage('page2')">
+      ← Home वर जा
+    </button>
+  </div>
+</section>
+<!-- END WITHDRAWAL HISTORY PAGE -->
+<!-- RECHARGE HISTORY PAGE -->
+<section id="rechargeHistoryPage" class="page">
+  <div class="container">
+    <h2>💳 Recharge History</h2>
+
+    <div class="panel">
+      <h3>माझे Recharge व्यवहार</h3>
+      <p class="small">
+        तुमच्या Recharge Requests आणि त्यांची स्थिती येथे दिसेल.
+      </p>
+
+      <div id="rechargeHistoryList">
+        Recharge History Loading...
+      </div>
+    </div>
+
+    <button class="full gold" onclick="openPage('page2')">
+      ← Home वर जा
+    </button>
+  </div>
+</section>
+<!-- MY BANK DETAILS PAGE -->
+<section id="bankDetailsPage" class="page">
+  <div class="container">
+
+    <h2>🏦 My Bank Details</h2>
+
+    <div class="panel">
+      <h3>माझे बँक खाते</h3>
+
+      <label>Account Holder Name</label>
+      <input id="bankHolderName" type="text"
+        placeholder="खातेधारकाचे पूर्ण नाव">
+
+      <label>Bank Name</label>
+      <input id="bankName" type="text"
+        placeholder="बँकेचे नाव">
+
+      <label>Account Number</label>
+      <input id="bankAccountNumber" type="text"
+        inputmode="numeric"
+        placeholder="बँक खाते क्रमांक">
+
+      <label>IFSC Code</label>
+      <input id="bankIFSC" type="text"
+        placeholder="उदा. SBIN0001234">
+
+      <label>Branch Name</label>
+      <input id="bankBranch" type="text"
+        placeholder="बँकेच्या शाखेचे नाव">
+
+      <button class="full gold" onclick="window.saveMyBankDetails()">
+  💾 Save Bank Details
+</button>
+
+      <div id="bankDetailsMsg" class="msg"></div>
+      <div id="bankDetailsErr" class="err"></div>
+    </div>
+
+    <button class="full gold" onclick="openPage('page2')">
+      ← Home वर जा
+    </button>
+
+  </div>
+</section>
+<!-- END MY BANK DETAILS PAGE -->
+
+<!-- GAME RATE PAGE -->
+<section id="gameRatePage" class="page">
+  <div class="container">
+
+    <h2>🎮 Game Rate</h2>
+
+    <div class="panel">
+      <h3 style="text-align:center">गेम प्रकार आणि गेम रेट</h3>
+
+      <table style="width:100%;border-collapse:collapse;text-align:center">
+        <thead>
+          <tr>
+            <th style="padding:12px;border-bottom:1px solid #ccc">
+              गेम प्रकार
+            </th>
+            <th style="padding:12px;border-bottom:1px solid #ccc">
+              गेम रेट
+            </th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td style="padding:14px;border-bottom:1px solid #ddd">
+              Single Digit
+            </td>
+            <td style="padding:14px;border-bottom:1px solid #ddd">
+              ₹10 = ₹100
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:14px;border-bottom:1px solid #ddd">
+              Jodi
+            </td>
+            <td style="padding:14px;border-bottom:1px solid #ddd">
+              ₹10 = ₹900
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:14px;border-bottom:1px solid #ddd">
+              Single Patti
+            </td>
+            <td style="padding:14px;border-bottom:1px solid #ddd">
+              ₹10 = ₹1,500
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:14px">
+              Double Patti
+            </td>
+            <td style="padding:14px">
+              ₹10 = ₹3,000
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <button class="full gold" onclick="openPage('page2')">
+      ← Home वर जा
+    </button>
+
+  </div>
+</section>
+<!-- END GAME RATE PAGE -->
 
 <section id="marketPage" class="page"><div class="container">
   <h2 id="marketTitle">Market</h2><p id="marketInfo" class="small" style="text-align:center"></p>
   <div class="pagegrid" id="marketPages"></div>
   <div id="categoryPanel" class="panel hidden"><h3 id="categoryTitle">Categories</h3><div id="categoryList"></div></div>
-  <div id="payPanel" class="panel hidden"><h3>Category Payment</h3><p>Selected: <b id="selectedCategory"></b></p><label>Amount (minimum ₹5)</label><input id="payAmount" type="number" min="5" placeholder="Amount ₹"><button class="full gold" onclick="payCategory()">Pay</button><div id="payMsg" class="msg"></div><div id="payErr" class="err"></div></div>
+  <div id="bidPanel" class="panel hidden">
+  <h3 id="bidTitle">New Bid System</h3>
+  
+  <label>Session</label>
+  <select id="bidSession">
+    <option value="Open">Open</option>
+    <option value="Close">Close</option>
+  </select>
+
+  <div id="bidEntry"></div>
+  <div id="bidList"></div>
+  <div class="panel">
+    <h3>Total Amount: ₹<span id="bidTotal">0</span></h3>
+  </div>
+  <button class="full gold" onclick="placeBids()">Place Bid</button>
+  <div id="bidMsg" class="msg"></div>
+  <div id="bidErr" class="err"></div>
+</div>
   <div class="btnrow"><button class="gray" onclick="openPage('page2')">← Back</button><button class="gold" onclick="openPage('page3');loadHistory()">Next → History</button></div>
 </div></section>
-
+<!-- PANEL CHART PAGE -->
+<section id="panelChartPage" class="page">
+  <div class="container">
+    <div id="panelChartContent"></div>
+    <div class="btnrow">
+      <button class="gray" onclick="openPage('page2')">← Back</button>
+    </div>
+  </div>
+</section>
+<!-- END PANEL CHART PAGE -->
 <section id="walletPage" class="page"><div class="container">
   <h2>Wallet & Funds</h2><div class="balance">Wallet Balance: ₹<span id="walletBalance">0.00</span></div>
-<div class="panel" id="rechargePanel"><h3>Recharge / Deposit</h3><img id="walletQR" class="scanner hidden" alt="Payment QR"><p id="walletWhatsapp" style="text-align:center;font-weight:bold"></p><label>Recharge Amount (minimum ₹200)</label><input id="rechargeAmount" type="number" min="200" placeholder="Amount ₹"><label>Transaction ID / UTR</label><input id="rechargeTxn" placeholder="UTR / Transaction ID"><button class="full gold" onclick="submitRecharge()">Submit Recharge Request</button><div id="rechargeMsg" class="msg"></div><div id="rechargeErr" class="err"></div></div>
+<div class="panel" id="rechargePanel">
+  <h3>Recharge / Deposit</h3>
+
+  <p>Deposit UPI ID</p>
+  <p id="walletDepositUPI"
+     style="text-align:center;font-weight:bold">
+    UPI ID उपलब्ध नाही
+  </p>
+
+  <label>Recharge Amount (minimum ₹200)</label>
+<input id="rechargeAmount" type="number" min="200"
+       placeholder="Amount ₹">
+
+<button id="depositUPILink" type="button" class="full gold"
+onclick="
+const upi=document.getElementById('walletDepositUPI').textContent.trim();
+const amount=Number(document.getElementById('rechargeAmount').value);
+if(!upi.includes('@')){
+  alert('UPI ID उपलब्ध नाही');
+  return;
+}
+if(!Number.isFinite(amount)||amount<200){
+  alert('किमान ₹200 रक्कम टाका');
+  return;
+}
+window.location.href='upi://pay?pa='+encodeURIComponent(upi)+'&am='+amount.toFixed(2)+'&cu=INR';
+">
+Pay with UPI
+</button>
+
+  <label>Transaction ID / UTR</label>
+  <input id="rechargeTxn"
+         placeholder="UTR / Transaction ID">
+
+  <button class="full gold" onclick="submitRecharge()">
+    Submit Recharge Request
+  </button>
+
+  <div id="rechargeMsg" class="msg"></div>
+  <div id="rechargeErr" class="err"></div>
+</div>
 <div class="panel" id="withdrawPanel"><h3>Withdrawal</h3><label>Amount ₹</label><input id="withdrawAmount" type="number" min="500" placeholder="Withdrawal Amount"><label>UPI ID</label><input id="withdrawUPI" placeholder="name@upi"><button class="full dark" onclick="submitWithdrawal()">Submit Withdrawal Request</button><div id="withdrawMsg" class="msg"></div><div id="withdrawErr" class="err"></div></div>
   <div class="panel"><h3>My Recent Requests</h3><div id="myRequests"></div></div>
   <div class="btnrow"><button class="gray" onclick="openPage('page2')">← Back</button><button class="gold" onclick="openPage('page3');loadHistory()">Next → History</button></div>
@@ -131,17 +571,51 @@ input,select,textarea{width:100%;border:1px solid #d5d0c5;border-radius:11px;pad
 
 <section id="adminPanel" class="page"><div class="container">
   <div class="brand"><div class="brandMark">S</div><div>Admin Panel</div></div>
-  <p class="small" style="text-align:center">Admin-only controls. Changes are saved to Firebase.</p>
-  <div class="adminSection"><h3>App Settings</h3><label>App Name</label><input id="setAppName" placeholder="SM.OnlineNZ"><button class="full gold" onclick="saveSetting('appName','setAppName')">Update App Name</button>
+  <p class="small" style="text-align:center">Admin Panel</p>
+<details class="adminSection">
+  <summary style="cursor:pointer; font-weight:bold; padding:10px 0;">
+    ⚙️ App Settings
+  </summary><label>App Name</label><input id="setAppName" placeholder="SM.OnlineNZ"><button class="full gold" onclick="saveSetting('appName','setAppName')">Update App Name</button>
     <label>App Photo</label><input id="setAppPhoto" type="file" accept="image/*"><button class="full gold" onclick="saveImageSetting('setAppPhoto','appPhoto')">Update App Photo</button>
     <label>Information</label><textarea id="setInfo" rows="3" placeholder="App information"></textarea><button class="full gold" onclick="saveSetting('infoText','setInfo')">Update Information</button>
     <label>WhatsApp Number</label><input id="setWhatsApp" placeholder="+91..."><button class="full gold" onclick="saveSetting('whatsapp','setWhatsApp')">Update WhatsApp</button>
+    <label>Deposit UPI ID</label>
+<input id="setDepositUPI" type="text" placeholder="yourname@upi">
+<button class="full gold" onclick="saveSetting('depositUPI','setDepositUPI')">Save Deposit UPI ID</button>
     <label>Payment QR Image</label><input id="setQR" type="file" accept="image/*"><button class="full gold" onclick="saveImageSetting('setQR','scannerPhoto')">Update QR Image</button>
     <div id="settingsMsg" class="msg"></div><div id="settingsErr" class="err"></div>
-  </div>
-  <div class="adminSection"><h3>Market Management — 16 Markets</h3><div id="adminMarkets"></div><button class="full gold" onclick="saveAllMarketNames()">Save All Market Names</button><p class="small">प्रत्येक मार्केटसाठी नाव आणि नावाखाली दिसणारा मजकूर/नंबर सेव्ह करा.</p><div id="marketsMsg" class="msg"></div><div id="marketsErr" class="err"></div></div>
-  <div class="adminSection"><div class="adminSection">
-<h3>Page Name Management</h3>
+  </details>
+  <details class="adminSection">
+  <summary style="cursor:pointer; font-weight:bold; padding:10px 0;">
+    Market Management — 16 Markets
+  </summary><div id="adminMarkets"></div><button class="full gold" onclick="saveAllMarketNames()">Save All Market Names</button><p class="small">प्रत्येक मार्केटसाठी नाव आणि नावाखाली दिसणारा मजकूर/नंबर सेव्ह करा.</p><div id="marketsMsg" class="msg"></div><div id="marketsErr" class="err"></div>
+</details>
+  <!-- PANEL CHART ADMIN -->
+<details class="adminSection">
+  <summary style="cursor:pointer; font-weight:bold; padding:10px 0;">
+    📊 Panel Chart Management
+  </summary>
+
+  <label>Market निवडा</label>
+  <select id="chartAdminMarket"></select>
+
+  <label>आठवड्याची सुरुवातीची तारीख</label>
+  <input id="chartStartDate" type="date">
+
+  <div id="chartAdminDays"></div>
+
+  <button class="full gold" onclick="savePanelChart()">
+    Save Panel Chart
+  </button>
+
+  <div id="chartAdminMsg" class="msg"></div>
+<div id="chartAdminErr" class="err"></div>
+</details>
+<!-- END PANEL CHART ADMIN -->
+<details class="adminSection">
+  <summary style="cursor:pointer; font-weight:bold; padding:10px 0;">
+    Page Name Management
+  </summary>
 
 <label>Page 1 Name</label>
 <input id="pageName1" placeholder="Enter Page 1 Name">
@@ -159,12 +633,31 @@ input,select,textarea{width:100%;border:1px solid #d5d0c5;border-radius:11px;pad
 
 <div id="pageNamesMsg" class="msg"></div>
 <div id="pageNamesErr" class="err"></div>
-</div><h3>Market Categories</h3><label>Market</label><select id="adminMarketSelect" onchange="renderAdminCategories()"></select><label>Page</label><select id="adminPageSelect" onchange="renderAdminCategories()"><option value="1"> page 1</option><option value="2">Page 2</option><option value="3">Page 3</option><option value="4">Page 4</option></select><div id="adminCategories"></div><button class="btnrow full gold" onclick="addAdminCategory()">+ Add Category</button><button class="full dark" onclick="saveAdminCategories()">Save Categories</button><div id="categoriesMsg" class="msg"></div><div id="categoriesErr" class="err"></div></div>
-  <div class="adminSection"><h3>Recharge Requests</h3><button class="full gold" onclick="loadAdminRequests()">Refresh Requests</button><div id="adminRechargeRequests"></div></div>
-  <div class="adminSection"><h3>Withdrawal Requests</h3><button class="full gold" onclick="loadAdminRequests()">Refresh Requests</button><div id="adminWithdrawalRequests"></div></div>
+</details>
+<details class="adminSection">
+  <summary style="cursor:pointer; font-weight:bold; padding:10px 0;">
+    Market Categories
+  </summary><label>Market</label><select id="adminMarketSelect" onchange="renderAdminCategories()"></select><label>Page</label><select id="adminPageSelect" onchange="renderAdminCategories()"><option value="1"> page 1</option><option value="2">Page 2</option><option value="3">Page 3</option><option value="4">Page 4</option></select><div id="adminCategories"></div><button class="btnrow full gold" onclick="addAdminCategory()">+ Add Category</button><button class="full dark" onclick="saveAdminCategories()">Save Categories</button><div id="categoriesMsg" class="msg"></div><div id="categoriesErr" class="err"></div>
+</details>
+  <details class="adminSection">
+  <summary style="cursor:pointer; font-weight:bold; padding:10px 0;">
+    Recharge Requests
+  </summary>
+  <button class="full gold" onclick="loadAdminRequests()">Refresh Requests</button>
+  <div id="adminRechargeRequests"></div>
+</details>
+<details class="adminSection">
+  <summary style="cursor:pointer; font-weight:bold; padding:10px 0;">
+    Withdrawal Requests
+  </summary>
+  <button class="full gold" onclick="loadAdminRequests()">Refresh Requests</button>
+  <div id="adminWithdrawalRequests"></div>
+</details>
   
-<div class="adminSection">
-  <h3>🔔 Send Notification to All Users</h3>
+<details class="adminSection">
+  <summary style="cursor:pointer; font-weight:bold; padding:10px 0;">
+    🔔 Send Notification to All Users
+  </summary>
 
   <label>Notification Title</label>
   <input id="pushTitle" type="text" placeholder="उदा. SM.OnlineNZ नवीन सूचना">
@@ -182,10 +675,69 @@ input,select,textarea{width:100%;border:1px solid #d5d0c5;border-radius:11px;pad
   <div id="pushMsg" class="msg"></div>
   <div id="pushErr" class="err"></div>
 
-  <p class="small">Notification सुरू केलेल्या सर्व Users ना ही सूचना पाठवली जाईल.</p>
-</div>
+    <p class="small">Notification सुरू केलेल्या सर्व Users ना ही सूचना पाठवली जाईल.</p>
+</details>
+<!-- WINNER HISTORY ADMIN -->
+<details class="adminSection">
+  <summary style="cursor:pointer; font-weight:bold; padding:10px 0;">
+    🏆 Winner History Management
+  </summary>
 
-<div class="adminSection"><h3>All Payment History</h3><button class="full gold" onclick="loadAdminPayments()">Refresh Payments</button><div id="adminPayments"></div></div>
+  <label>User ID</label>
+  <input id="winnerUserId" type="text"
+    placeholder="विजेत्याचा User ID">
+
+  <label>Market</label>
+  <select id="winnerMarket"></select>
+
+  <label>Game Type</label>
+  <select id="winnerGameType">
+    <option value="Single Digit">Single Digit</option>
+    <option value="Jodi">Jodi</option>
+    <option value="Single Patti">Single Patti</option>
+    <option value="Double Patti">Double Patti</option>
+  </select>
+
+  <label>Winning Number</label>
+  <input id="winnerNumber" type="text"
+    placeholder="विजयी नंबर">
+
+  <label>Winning Amount ₹</label>
+  <input id="winnerAmount" type="number"
+    min="1" placeholder="जिंकलेली रक्कम">
+
+  <label>Payment Status</label>
+  <select id="winnerPaymentStatus">
+    <option value="Pending">बाकी</option>
+    <option value="Paid">पैसे दिले</option>
+  </select>
+
+  <button class="full gold" onclick="saveWinnerRecord()">
+    💾 Save Winner
+  </button>
+
+    <div id="winnerMsg" class="msg"></div>
+  <div id="winnerErr" class="err"></div>
+  <div id="adminWinnerList"></div>
+</details>
+<!-- END WINNER HISTORY ADMIN -->
+
+<details class="adminSection">
+  <summary style="cursor:pointer; font-weight:bold; padding:10px 0;">
+    👥 All User Information
+  </summary>
+  <button class="full gold" onclick="loadAdminAllUsers()">
+    Refresh Users
+  </button>
+  <div id="adminAllUsers"></div>
+</details>
+<details class="adminSection">
+  <summary style="cursor:pointer; font-weight:bold; padding:10px 0;">
+    All Payment History
+  </summary>
+  <button class="full gold" onclick="loadAdminPayments()">Refresh Payments</button>
+  <div id="adminPayments"></div>
+</details>
   <div class="btnrow"><button class="gray" onclick="openPage('page2')">Back to App</button><button class="red" onclick="logout()">Admin Logout</button></div>
 </div></section>
 
@@ -280,6 +832,55 @@ function msg(id,t){if($(id)){$(id).textContent=t;$(id).style.display="block"}}
 function err(id,t){if($(id)){$(id).textContent=t;$(id).style.display="block"}}
 function clearMsg(...ids){ids.forEach(id=>{if($(id)){$(id).style.display="none";$(id).textContent=""}})}
 function safeText(v){return String(v??"")}
+window.loadAdminAllUsers = async () => {
+  const area = $("adminAllUsers");
+  if (!area) return;
+
+  if (!isAdmin || currentUser?.uid !== ADMIN_UID) {
+    area.textContent = "फक्त Admin साठी.";
+    return;
+  }
+
+  area.textContent = "माहिती लोड होत आहे...";
+
+  try {
+    const snapshot = await getDocs(collection(db, "users"));
+    area.replaceChildren();
+
+    if (snapshot.empty) {
+      area.textContent = "एकही User सापडला नाही.";
+      return;
+    }
+
+    snapshot.forEach(userDoc => {
+      const u = userDoc.data();
+      const card = document.createElement("div");
+      card.className = "panel";
+
+      const date = u.createdAt?.toDate
+        ? u.createdAt.toDate().toLocaleDateString("en-GB")
+        : "-";
+
+      const lines = [
+        "Name: " + (u.name || "-"),
+        "Username: " + (u.username || "-"),
+        "Mobile: " + (u.mobile || "-"),
+        "UID: " + userDoc.id,
+        "Registration Date: " + date
+      ];
+
+      lines.forEach(line => {
+        const p = document.createElement("p");
+        p.textContent = line;
+        card.appendChild(p);
+      });
+
+      area.appendChild(card);
+    });
+  } catch (e) {
+    area.textContent = "माहिती मिळाली नाही: " + failText(e);
+  }
+};
 function money(v){return Number(v||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})}
 function failText(e){const m={"auth/email-already-in-use":"हा Username आधीच वापरात आहे.","auth/invalid-email":"Username चुकीचा आहे.","auth/weak-password":"Password किमान 6 अक्षरांचा ठेवा.","auth/invalid-credential":"Username/Email किंवा Password चुकीचा आहे.","auth/user-not-found":"Account सापडला नाही.","auth/wrong-password":"Password चुकीचा आहे.","permission-denied":"Firebase Rules मुळे परवानगी मिळाली नाही.","auth/operation-not-allowed":"Firebase Authentication मध्ये Email/Password चालू नाही."};return m[e?.code]||e?.message||"काहीतरी चूक झाली."}
 window.openPage=id=>{document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id)?.classList.add("active");if(id==="page2")renderMarkets();if(id==="walletPage"){loadWallet();loadMyRequests()}};
@@ -306,13 +907,516 @@ window.userLogin=async()=>{clearMsg("loginMsg","loginErr");const username=$("log
 window.adminLogin=async()=>{clearMsg("adminMsg","adminErr");const email=$("adminEmail").value.trim(),password=$("adminPassword").value;if(!email||!password)return err("adminErr","Admin Email आणि Password भरा.");try{const c=await signInWithEmailAndPassword(auth,email,password);if(c.user.uid!==ADMIN_UID){await signOut(auth);currentUser=null;isAdmin=false;return err("adminErr","Login झाले, पण हा UID Admin UID शी जुळत नाही. Firebase Authentication → Users मधील Admin UID तपासा.")}currentUser=c.user;isAdmin=true;await loadSettings();await loadPageNames();await loadMarkets();openPage("adminPanel");await renderAdminMarkets();await renderAdminCategories();await loadAdminRequests();await loadAdminPayments();msg("adminMsg","Admin Login झाले.")}catch(e){console.error(e);err("adminErr",failText(e)+" (Code: "+(e.code||"unknown")+")")}};
 window.logout=async()=>{try{await signOut(auth)}catch(e){}currentUser=null;isAdmin=false;openPage("page1");hideAuth()};
 onAuthStateChanged(auth,async user=>{currentUser=user;isAdmin=!!user&&user.uid===ADMIN_UID;if(user){await loadSettings();await loadWallet();if(isAdmin){await loadMarkets();}}});
-async function loadSettings(){try{const s=await getDoc(doc(db,"settings","main"));if(!s.exists())return;const d=s.data(); pageNames=d.pageNames||pageNames;if(d.appName){$("brandName").textContent=d.appName;$("homeBrand").textContent=d.appName;$("landingTitle").textContent=d.appName;document.title=d.appName;$("setAppName").value=d.appName}if(d.appPhoto){$("appPhoto").src=d.appPhoto;$("appPhoto").classList.remove("hidden")}if(d.infoText)$("infoText").textContent=d.infoText;if(d.whatsapp){$("walletWhatsapp").textContent="WhatsApp: "+d.whatsapp;$("setWhatsApp").value=d.whatsapp}if(d.scannerPhoto){$("walletQR").src=d.scannerPhoto;$("walletQR").classList.remove("hidden")}marketNames=d.marketNames||marketNames;marketValues=d.marketValues||marketValues;renderMarkets();if(isAdmin)renderAdminMarkets()}catch(e){console.error("Settings",e)}}
+async function loadSettings(){
+  try{
+    const s=await getDoc(doc(db,"settings","main"));
+    if(!s.exists())return;
+
+    const d=s.data();
+
+    pageNames=d.pageNames||pageNames;
+
+    if(d.appName){
+      $("brandName").textContent=d.appName;
+      $("homeBrand").textContent=d.appName;
+      $("landingTitle").textContent=d.appName;
+      document.title=d.appName;
+      $("setAppName").value=d.appName;
+    }
+
+    if(d.appPhoto){
+      $("appPhoto").src=d.appPhoto;
+      $("appPhoto").classList.remove("hidden");
+    }
+
+    if(d.infoText)$("infoText").textContent=d.infoText;
+
+        if(d.whatsapp && $("setWhatsApp")){
+      $("setWhatsApp").value=d.whatsapp;
+    }
+
+    if($("setDepositUPI")){
+      $("setDepositUPI").value=d.depositUPI||"";
+    }
+
+        if($("walletDepositUPI")){
+      $("walletDepositUPI").textContent=
+        d.depositUPI||"UPI ID उपलब्ध नाही";
+    }
+
+    marketNames=d.marketNames||marketNames;
+    marketValues=d.marketValues||marketValues;
+
+    renderMarkets();
+    if(isAdmin)renderAdminMarkets();
+
+  }catch(e){
+    console.error("Settings",e);
+  }
+}
 function defaults(){for(let i=1;i<=MARKET_COUNT;i++){if(!marketNames[i])marketNames[i]="Market "+i;if(marketValues[i]===undefined)marketValues[i]=""}}
 async function loadMarkets(){try{const s=await getDoc(doc(db,"settings","main"));if(s.exists()){const d=s.data();marketNames=d.marketNames||marketNames;marketValues=d.marketValues||marketValues}defaults();renderMarkets();if(isAdmin)renderAdminMarkets()}catch(e){console.error(e);defaults();renderMarkets()}}
 function marketIsVisible(i){return i>=1&&i<=MARKET_COUNT}
-function renderMarkets(){defaults();const box=$("marketGrid");if(!box)return;box.innerHTML="";for(let i=1;i<=MARKET_COUNT;i++){if(!marketIsVisible(i))continue;const card=document.createElement("div");card.className="market";const top=document.createElement("div");top.className="marketTop";const info=document.createElement("div");const name=document.createElement("div");name.className="marketName";name.textContent=marketNames[i];const val=document.createElement("div");val.className="marketValue";val.textContent=marketValues[i]||"—";const status=document.createElement("span");status.className="marketStatus open";status.textContent="● Open";info.append(name,val,status);const play=document.createElement("button");play.className="gold play";play.textContent="▶ Play";play.onclick=()=>openMarket(String(i));top.append(info,play);const bottom=document.createElement("div");bottom.className="marketBottom";bottom.innerHTML="<span>◷ Open: 09:00 AM</span><span>◷ Close: 11:00 PM</span>";card.append(top,bottom);box.append(card)}}
-window.openMarket=async id=>{selectedMarket=String(id);$("marketTitle").textContent=marketNames[id]||"Market";$("marketInfo").textContent=marketValues[id]||"";$("marketPages").innerHTML="";$("categoryPanel").classList.add("hidden");$("payPanel").classList.add("hidden");for(let p=1;p<=4;p++){const b=document.createElement("button");b.className="gold";b.textContent=pageNames[p]||("Page "+p);b.onclick=()=>loadCategories(id,String(p));$("marketPages").append(b)}openPage("marketPage")};
-async function loadCategories(m,p){selectedMarket=String(m);selectedPage=String(p);$("categoryTitle").textContent=(marketNames[m]||"Market")+" — Page "+p;$("categoryPanel").classList.remove("hidden");$("categoryList").textContent="Loading...";$("payPanel").classList.add("hidden");try{let s=await getDoc(doc(db,"marketPages",m+"_page"+p));if(!s.exists())s=await getDoc(doc(db,"marketPages",m+"_open_page"+p));const data=s.exists()?s.data():{};const cats=Array.isArray(data.categories)?data.categories:[];$("categoryList").innerHTML="";if(!cats.length){$("categoryList").textContent="या Page मध्ये Category नाही.";return}cats.forEach(n=>{const b=document.createElement("button");b.className="category";const label=document.createElement("b");label.textContent=n;const pay=document.createElement("span");pay.className="tag";pay.textContent="Pay";b.append(label,pay);b.onclick=()=>{selectedCategory=String(n);$("selectedCategory").textContent=selectedCategory;$("payAmount").value="";clearMsg("payMsg","payErr");$("payPanel").classList.remove("hidden")};$("categoryList").append(b)})}catch(e){$("categoryList").textContent=failText(e)}}
+function renderMarkets(){defaults();const box=$("marketGrid");if(!box)return;box.innerHTML="";for(let i=1;i<=MARKET_COUNT;i++){if(!marketIsVisible(i))continue;const card=document.createElement("div");card.className="market";const top=document.createElement("div");top.className="marketTop";const info=document.createElement("div");const name=document.createElement("div");name.className="marketName";name.textContent=marketNames[i];const val=document.createElement("div");val.className="marketValue";val.textContent=marketValues[i]||"—";const status=document.createElement("span");status.className="marketStatus open";status.textContent="📊 Panel Chart";status.style.cursor="pointer";
+status.onclick=()=>openPanelChart(String(i));info.append(name,val,status);const play=document.createElement("button");play.className="gold play";play.textContent="▶ Play";play.onclick=()=>openMarket(String(i));top.append(info,play);const bottom=document.createElement("div");bottom.className="marketBottom";bottom.innerHTML="<span>◷ Open: 09:00 AM</span><span>◷ Close: 11:00 PM</span>";card.append(top,bottom);box.append(card)}}
+window.openPanelChart=async function(id){
+
+  selectedMarket=String(id);
+
+  const box=$("panelChartContent");
+  if(!box)return;
+
+  box.textContent="Panel Chart Loading...";
+
+  openPage("panelChartPage");
+
+  try{
+
+    const snap=await getDocs(
+      query(
+        collection(db,"panelCharts"),
+        where("marketId","==",String(id))
+      )
+    );
+
+    if(snap.empty){
+      box.textContent="अजून Panel Chart उपलब्ध नाही.";
+      return;
+    }
+
+    const charts=[];
+
+    snap.forEach(d=>{
+      charts.push(d.data());
+    });
+
+    charts.sort((a,b)=>
+      String(b.startDate).localeCompare(String(b.startDate))
+    );
+
+    box.innerHTML="";
+
+    charts.forEach(chart=>{
+
+      const start=new Date(chart.startDate+"T00:00:00");
+      const end=new Date(start);
+      end.setDate(end.getDate()+6);
+
+      const formatDate=date=>{
+        const day=String(date.getDate()).padStart(2,"0");
+        const month=String(date.getMonth()+1).padStart(2,"0");
+        const year=String(date.getFullYear());
+        return day+"/"+month+"/"+year;
+      };
+
+      const row=document.createElement("div");     
+      row.className="panelChartRow";
+
+      const dateBox=document.createElement("div");
+      dateBox.className="panelChartBox panelChartDate";
+      dateBox.textContent=
+        formatDate(start)+"\nते\n"+formatDate(end);
+
+      dateBox.style.whiteSpace="pre-line";
+      row.append(dateBox);
+
+      for(let i=0;i<7;i++){
+
+        const numberBox=document.createElement("div");
+        numberBox.className="panelChartBox panelChartNumber";
+
+        const day=chart.days?.[i]||{};
+
+        numberBox.textContent=day.value||"";
+
+        numberBox.style.color=
+          day.color==="red"?"red":"black";
+
+        row.append(numberBox);
+      }
+
+      box.append(row);
+    });
+
+  }catch(e){
+
+    console.error("Load Panel Chart:",e);
+    box.textContent="Panel Chart लोड झाला नाही.";
+
+  }
+};
+window.openMarket=async id=>{selectedMarket=String(id);$("marketTitle").textContent=marketNames[id]||"Market";$("marketInfo").textContent=marketValues[id]||"";$("marketPages").innerHTML="";$("categoryPanel").classList.add("hidden");$("bidPanel").classList.add("hidden");for(let p=1;p<=4;p++){const b=document.createElement("button");b.className="gold";b.textContent=pageNames[p]||("Page "+p);b.onclick=()=>loadCategories(id,String(p));$("marketPages").append(b)}openPage("marketPage")};
+async function loadCategories(m,p){
+  selectedMarket=String(m);
+  selectedPage=String(p);
+
+  const pageTitles={
+    "1":"Single Digit",
+    "2":"Jodi",
+    "3":"Single Patti",
+    "4":"Double Patti"
+  };
+
+  $("categoryPanel").classList.add("hidden");
+  $("bidPanel").classList.remove("hidden");
+
+  $("bidTitle").textContent=
+    (marketNames[m]||"Market")+" — "+pageTitles[String(p)];
+
+
+if(String(p)==="1"){
+  renderSingleDigitBids();     
+}else if(String(p)==="2"){
+  renderJodiBids();
+}else if(String(p)==="3"){
+  renderSinglePattiBids();
+}else if(String(p)==="4"){
+  renderDoublePattiBids();
+}else{
+  $("bidEntry").textContent="हा Bid प्रकार लवकरच तयार होईल.";
+}
+
+
+  $("bidList").innerHTML="";
+  $("bidTotal").textContent="0";
+
+  clearMsg("bidMsg","bidErr");
+}
+function renderSingleDigitBids(){
+  const box=$("bidEntry");
+  box.innerHTML="";
+
+  for(let i=0;i<=9;i++){
+    const row=document.createElement("div");
+    row.style.display="flex";
+    row.style.alignItems="center";
+    row.style.justifyContent="space-between";
+    row.style.padding="8px";
+    row.style.margin="5px 0";
+    row.style.border="1px solid #ddd";
+    row.style.borderRadius="8px";
+
+    const digit=document.createElement("b");
+    digit.textContent="Digit "+i;
+
+    const input=document.createElement("input");
+    input.type="number";
+    input.min="5";
+    input.placeholder="Amount ₹";
+    input.dataset.number=String(i);
+    input.className="bidAmount";
+    input.style.width="120px";
+    input.addEventListener("input",updateBidTotal);
+
+    row.append(digit,input);
+    box.append(row);
+  }
+}
+
+function updateBidTotal(){
+  let total=0;
+
+  document.querySelectorAll("#bidEntry .bidAmount").forEach(input=>{
+    const amount=Number(input.value);
+    if(input.value.trim()!=="" && Number.isFinite(amount) && amount>0){
+      total+=amount;
+    }
+  });
+
+  $("bidTotal").textContent=String(total);
+}
+
+function renderJodiBids(){
+  const box=$("bidEntry");
+  box.innerHTML="";
+
+  for(let rowNo=0;rowNo<10;rowNo++){
+
+    const row=document.createElement("div");
+    row.style.display="grid";
+    row.style.gridTemplateColumns="repeat(10,minmax(0,1fr))";
+    row.style.gap="3px";
+    row.style.margin="10px 0";
+
+    for(let col=0;col<10;col++){
+      const number=rowNo*10+col;
+      const cell=document.createElement("div");
+      cell.style.textAlign="center";
+      cell.style.minWidth="0";
+
+      const label=document.createElement("b");
+      label.textContent=String(number).padStart(2,"0");
+      label.style.display="block";
+      label.style.fontSize="12px";
+      label.style.marginBottom="5px";
+
+      const input=document.createElement("input");
+      input.type="number";
+      input.min="5";
+      input.placeholder="₹";
+      input.dataset.number=String(number).padStart(2,"0");
+      input.className="bidAmount";
+      input.style.width="100%";
+      input.style.boxSizing="border-box";
+      input.style.padding="5px 1px";
+      input.style.fontSize="11px";
+      input.addEventListener("input",updateBidTotal);
+
+      cell.append(label,input);
+      row.append(cell);
+    }
+
+    box.append(row);
+  }
+}
+
+function renderSinglePattiBids(){
+  const box=$("bidEntry");
+  box.innerHTML="";
+
+  const form=document.createElement("div");
+  form.style.display="flex";
+  form.style.gap="8px";
+  form.style.alignItems="center";
+  form.style.margin="12px 0";
+
+  const patti=document.createElement("input");
+  patti.type="text";
+  patti.inputMode="numeric";
+  patti.maxLength=3;
+  patti.placeholder="3 Digit Patti";
+  patti.style.width="50%";
+
+  const amount=document.createElement("input");
+  amount.type="number";
+  amount.min="5";
+  amount.placeholder="Amount ₹";
+  amount.style.width="50%";
+
+  const addButton=document.createElement("button");
+  addButton.type="button";
+  addButton.className="gold full";
+  addButton.textContent="Add Bid to List";
+
+  const list=document.createElement("div");
+  list.id="pattiBidList";
+
+  addButton.addEventListener("click",()=>{
+    const number=patti.value.trim();
+    const value=Number(amount.value);
+
+    if(!/^\d{3}$/.test(number)){
+      alert("तीन अंकी Patti नंबर भरा.");
+      return;
+    }
+
+    if(!Number.isFinite(value)||value<5){
+      alert("कमीत कमी ₹5 रक्कम भरा.");
+      return;
+    }
+
+    const item=document.createElement("div");
+    item.style.padding="8px";
+    item.style.margin="5px 0";
+    item.style.border="1px solid #ddd";
+    item.style.borderRadius="8px";
+    item.textContent="Patti: "+number+" — ₹"+value;
+
+    list.append(item);
+
+    const hidden=document.createElement("input");
+    hidden.type="hidden";
+    hidden.className="bidAmount";
+    hidden.dataset.number=number;
+    hidden.value=String(value);
+    list.append(hidden);
+
+    updateBidTotal();
+
+    patti.value="";
+    amount.value="";
+  });
+
+  form.append(patti,amount);
+  box.append(form,addButton,list);
+}
+
+function renderDoublePattiBids(){
+  const box=$("bidEntry");
+  box.innerHTML="";
+
+  const form=document.createElement("div");
+  form.style.display="flex";
+  form.style.gap="8px";
+  form.style.alignItems="center";
+  form.style.margin="12px 0";
+
+  const patti=document.createElement("input");
+  patti.type="text";
+  patti.inputMode="numeric";
+  patti.maxLength=3;
+  patti.placeholder="3 Digit Double Patti";
+  patti.style.width="50%";
+
+  const amount=document.createElement("input");
+  amount.type="number";
+  amount.min="5";
+  amount.placeholder="Amount ₹";
+  amount.style.width="50%";
+
+  const addButton=document.createElement("button");
+  addButton.type="button";
+  addButton.className="gold full";
+  addButton.textContent="Add Bid to List";
+
+  const list=document.createElement("div");
+  list.id="doublePattiBidList";
+
+  addButton.addEventListener("click",()=>{
+    const number=patti.value.trim();
+    const value=Number(amount.value);
+
+    if(!/^\d{3}$/.test(number)){
+      alert("तीन अंकी Double Patti नंबर भरा.");
+      return;
+    }
+
+    if(!Number.isFinite(value)||value<5){
+      alert("कमीत कमी ₹5 रक्कम भरा.");
+      return;
+    }
+
+    const item=document.createElement("div");
+    item.style.padding="8px";
+    item.style.margin="5px 0";
+    item.style.border="1px solid #ddd";
+    item.style.borderRadius="8px";
+    item.textContent="Double Patti: "+number+" — ₹"+value;
+
+    list.append(item);
+
+    const hidden=document.createElement("input");
+    hidden.type="hidden";
+    hidden.className="bidAmount";
+    hidden.dataset.number=number;
+    hidden.value=String(value);
+    list.append(hidden);
+
+    updateBidTotal();
+
+    patti.value="";
+    amount.value="";
+  });
+
+  form.append(patti,amount);
+  box.append(form,addButton,list);
+}
+
+window.placeBids = async () => {
+  clearMsg("bidMsg", "bidErr");
+
+  if (!currentUser)
+    return err("bidErr", "आधी User Login करा.");
+
+  if (!selectedMarket || !selectedPage)
+    return err("bidErr", "Market आणि Page निवडा.");
+
+  const entries = [];
+  let total = 0;
+
+  try {
+    const session = $("bidSession").value;
+
+    document.querySelectorAll("#bidEntry .bidAmount").forEach(input => {
+      const raw = input.value.trim();
+      if (raw === "") return;
+
+      const amount = Number(raw);
+
+      if (!Number.isFinite(amount) || amount < 5)
+        throw new Error("प्रत्येक Bid ची रक्कम कमीत कमी ₹5 असावी.");
+
+      entries.push({
+        number: input.dataset.number || "",
+        amount
+      });
+
+      total += amount;
+    });
+
+    if (!entries.length)
+      throw new Error("किमान एक Bid निवडा.");
+
+    if (!Number.isFinite(total))
+      throw new Error("एकूण रक्कम तपासा.");
+
+    const pageNames = {
+      "1": "Single Digit",
+      "2": "Jodi",
+      "3": "Single Patti",
+      "4": "Double Patti"
+    };
+
+    const uref = doc(db, "users", currentUser.uid);
+    const bidRef = doc(collection(db, "bids"));
+
+    await runTransaction(db, async (tx) => {
+      const us = await tx.get(uref);
+
+      if (!us.exists())
+        throw new Error("User profile सापडला नाही.");
+
+      const userData = us.data();
+      const balance = Number(userData.wallet || 0);
+
+      if (!Number.isFinite(balance) || balance < total)
+        throw new Error("Wallet Balance कमी आहे.");
+
+      const newBalance = balance - total;
+
+      tx.update(uref, {
+        wallet: newBalance,
+        updatedAt: serverTimestamp(),
+        lastBidId: bidRef.id
+      });
+
+      tx.set(bidRef, {
+        userId: currentUser.uid,
+        username: userData.username || "",
+        userName: userData.name || "",
+        userEmail: currentUser.email || "",
+        marketId: selectedMarket,
+        marketName: marketNames[selectedMarket] || "",
+        page: selectedPage,
+        pageName: pageNames[selectedPage] || "",
+        session,
+        entries,
+        totalAmount: total,
+        walletBefore: balance,
+        walletAfter: newBalance,
+        status: "Pending",
+        type: "Bid",
+        createdAt: serverTimestamp()
+      });
+    });
+
+    if (selectedPage === "1") renderSingleDigitBids();
+    else if (selectedPage === "2") renderJodiBids();
+    else if (selectedPage === "3") renderSinglePattiBids();
+    else if (selectedPage === "4") renderDoublePattiBids();
+
+    $("bidTotal").textContent = "0";
+
+    msg("bidMsg", "Bid यशस्वी झाला! एकूण ₹" + total +
+      " Wallet मधून कमी झाले.");
+
+    await loadWallet();
+
+  } catch (e) {
+    console.error("Place Bid Error:", e);
+    err("bidErr", failText(e));
+  }
+};
 
 window.payCategory = async () => {
   clearMsg("payMsg", "payErr");
@@ -453,11 +1557,218 @@ window.submitWithdrawal=async()=>{
 };
 
 async function loadMyRequests(){if(!currentUser)return;try{const s=await getDocs(query(collection(db,"walletRequests"),where("userId","==",currentUser.uid)));const box=$("myRequests");box.innerHTML="";if(s.empty){box.textContent="अजून Request नाही.";return}s.forEach(d=>{const x=d.data(),c=document.createElement("div");c.className="request";c.textContent=(x.type||"Recharge")+" ₹"+money(x.amount)+" — "+(x.status||"Pending")+(x.transactionId?" | UTR: "+x.transactionId:"");box.append(c)})}catch(e){$("myRequests").textContent=failText(e)}}
-window.loadHistory=async()=>{if(!currentUser)return;await loadWallet();const targets=[["payments","userPayments","Payment History"],["recharges","userRecharges","Recharge History"],["withdrawals","userWithdrawals","Withdrawal History"]];targets.forEach(([a,id])=>$(id).innerHTML="Loading...");try{const [ps,rs]=await Promise.all([getDocs(query(collection(db,"payments"),where("userId","==",currentUser.uid))),getDocs(query(collection(db,"walletRequests"),where("userId","==",currentUser.uid)))]);const paymentBox=$("userPayments"),catBox=$("userCategoryHistory");paymentBox.innerHTML="";catBox.innerHTML="";if(ps.empty){paymentBox.textContent="अजून Payment नाही.";catBox.textContent="अजून Category निवडलेली नाही."}ps.forEach(d=>{const x=d.data(),c=document.createElement("div");c.className="request";c.textContent=(x.marketName||"Market")+" / Page "+(x.page||"")+" / "+(x.itemName||"")+" — ₹"+money(x.amount)+" — "+(x.status||"");paymentBox.append(c);catBox.append(c.cloneNode(true))});const recharge=$("userRecharges"),withdraw=$("userWithdrawals");recharge.innerHTML="";withdraw.innerHTML="";let nr=0,nw=0;rs.forEach(d=>{const x=d.data(),c=document.createElement("div");c.className="request";c.textContent="₹"+money(x.amount)+" — "+(x.status||"Pending")+(x.transactionId?" | UTR: "+x.transactionId:"");if(x.type==="Withdrawal"){withdraw.append(c);nw++}else{recharge.append(c);nr++}});if(!nr)recharge.textContent="Recharge History नाही.";if(!nw)withdraw.textContent="Withdrawal History नाही."}catch(e){console.error(e)}};
+async function loadMyWithdrawalHistory(){
+  const box = $("withdrawHistoryList");
+  if(!box) return;
+
+  if(!currentUser){
+    box.textContent = "Login केल्यानंतर Withdrawal History दिसेल.";
+    return;
+  }
+
+  box.textContent = "Loading...";
+
+  try {
+    const s = await getDocs(query(
+      collection(db,"walletRequests"),
+      where("userId","==",currentUser.uid)
+    ));
+
+    box.innerHTML = "";
+
+    let found = false;
+
+    s.forEach(d => {
+      const x = d.data();
+
+      if(x.type !== "Withdrawal") return;
+
+      found = true;
+
+      const c = document.createElement("div");
+      c.className = "request";
+      c.textContent =
+        "₹" + money(x.amount || 0) +
+        " — " + (x.status || "Pending") +
+        (x.upiId ? " | UPI: " + x.upiId : "");
+
+      box.append(c);
+    });
+
+    if(!found){
+      box.textContent = "अजून Withdrawal Request नाही.";
+    }
+
+  } catch(e) {
+    console.error("Withdrawal History Error:",e);
+    box.textContent = failText(e);
+  }
+}
+async function loadMyRechargeHistory(){
+  const box = $("rechargeHistoryList");
+  if(!box) return;
+
+  if(!currentUser){
+    box.textContent = "Login केल्यानंतर Recharge History दिसेल.";
+    return;
+  }
+
+  box.textContent = "Loading...";
+
+  try {
+    const s = await getDocs(query(
+      collection(db,"walletRequests"),
+      where("userId","==",currentUser.uid)
+    ));
+
+    box.innerHTML = "";
+
+    let found = false;
+
+    s.forEach(d => {
+      const x = d.data();
+
+      if(x.type === "Withdrawal") return;
+
+      found = true;
+
+      const c = document.createElement("div");
+      c.className = "request";
+      c.textContent =
+        "₹" + money(x.amount || 0) +
+        " — " + (x.status || "Pending") +
+        (x.transactionId ? " | UTR: " + x.transactionId : "");
+
+      box.append(c);
+    });
+
+    if(!found){
+      box.textContent = "अजून Recharge Request नाही.";
+    }
+
+  } catch(e) {
+    console.error("Recharge History Error:",e);
+    box.textContent = failText(e);
+  }
+}
+async function loadMyBidHistory(){
+  const boxes = [
+    $("userBidHistory"),
+    $("bidHistoryList")
+  ].filter(Boolean);
+
+  if(!boxes.length) return;
+
+  if(!currentUser){
+    boxes.forEach(box => {
+      box.textContent = "Login केल्यानंतर Bid History दिसेल.";
+    });
+    return;
+  }
+
+  boxes.forEach(box => box.textContent = "Loading...");
+
+  try {
+    const s = await getDocs(query(
+      collection(db,"bids"),
+      where("userId","==",currentUser.uid)
+    ));
+
+    boxes.forEach(box => box.innerHTML = "");
+
+    if(s.empty){
+      boxes.forEach(box => {
+        box.textContent = "अजून Bid नाही.";
+      });
+      return;
+    }
+
+    s.forEach(d=>{
+      const x = d.data();
+
+      const items = Array.isArray(x.entries)
+        ? x.entries.map(v =>
+            String(v.number || "") +
+            " — ₹" + money(v.amount || 0)
+          ).join(", ")
+        : "";
+
+      const text =
+        (x.marketName || "Market") +
+        " / " + (x.pageName || "") +
+        " / " + (x.session || "") +
+        " — " + items +
+        " — एकूण ₹" + money(x.totalAmount || 0) +
+        " — " + (x.status || "Pending");
+
+      boxes.forEach(box=>{
+        const c = document.createElement("div");
+        c.className = "request";
+        c.textContent = text;
+        box.append(c);
+      });
+    });
+
+  } catch(e) {
+    console.error("Load Bid History:", e);
+    boxes.forEach(box => {
+      box.textContent = failText(e);
+    });
+  }
+}
+
+window.loadHistory=async()=>{if(!currentUser)return;await loadWallet();await loadMyBidHistory();const targets=[["payments","userPayments","Payment History"],["recharges","userRecharges","Recharge History"],["withdrawals","userWithdrawals","Withdrawal History"]];targets.forEach(([a,id])=>$(id).innerHTML="Loading...");try{const [ps,rs]=await Promise.all([getDocs(query(collection(db,"payments"),where("userId","==",currentUser.uid))),getDocs(query(collection(db,"walletRequests"),where("userId","==",currentUser.uid)))]);const paymentBox=$("userPayments"),catBox=$("userCategoryHistory");paymentBox.innerHTML="";catBox.innerHTML="";if(ps.empty){paymentBox.textContent="अजून Payment नाही.";catBox.textContent="अजून Category निवडलेली नाही."}ps.forEach(d=>{const x=d.data(),c=document.createElement("div");c.className="request";c.textContent=(x.marketName||"Market")+" / Page "+(x.page||"")+" / "+(x.itemName||"")+" — ₹"+money(x.amount)+" — "+(x.status||"");paymentBox.append(c);catBox.append(c.cloneNode(true))});const recharge=$("userRecharges"),withdraw=$("userWithdrawals");recharge.innerHTML="";withdraw.innerHTML="";let nr=0,nw=0;rs.forEach(d=>{const x=d.data(),c=document.createElement("div");c.className="request";c.textContent="₹"+money(x.amount)+" — "+(x.status||"Pending")+(x.transactionId?" | UTR: "+x.transactionId:"");if(x.type==="Withdrawal"){withdraw.append(c);nw++}else{recharge.append(c);nr++}});if(!nr)recharge.textContent="Recharge History नाही.";if(!nw)withdraw.textContent="Withdrawal History नाही."}catch(e){console.error(e)}};
 window.contactWhatsApp=async()=>{try{const s=await getDoc(doc(db,"settings","main"));const n=s.exists()?String(s.data().whatsapp||""):"";const digits=n.replace(/\D/g,"");if(digits)location.href="https://wa.me/"+digits;else alert("Admin ने WhatsApp Number सेट केलेला नाही.")}catch(e){alert("WhatsApp Number मिळाला नाही.")}};
 window.saveSetting=async(field,inputId)=>{if(!isAdmin)return alert("फक्त Admin.");clearMsg("settingsMsg","settingsErr");const value=$(inputId).value.trim();if(!value)return err("settingsErr","माहिती भरा.");try{await setDoc(doc(db,"settings","main"),{[field]:value},{merge:true});await loadSettings();msg("settingsMsg","Settings सेव्ह झाल्या.")}catch(e){err("settingsErr",failText(e))}};
 window.saveImageSetting=async(inputId,field)=>{if(!isAdmin)return alert("फक्त Admin.");clearMsg("settingsMsg","settingsErr");const f=$(inputId).files[0];if(!f)return err("settingsErr","Image निवडा.");if(f.size>900000)return err("settingsErr","Image 900 KB पेक्षा लहान ठेवा; Firestore मध्ये image सेव्ह होते.");const r=new FileReader();r.onload=async()=>{try{await setDoc(doc(db,"settings","main"),{[field]:r.result},{merge:true});await loadSettings();msg("settingsMsg","Image सेव्ह झाली.")}catch(e){err("settingsErr",failText(e))}};r.readAsDataURL(f)};
-window.renderAdminMarkets=async()=>{if(!isAdmin)return;defaults();const box=$("adminMarkets");box.innerHTML="";const sel=$("adminMarketSelect");sel.innerHTML="";for(let i=1;i<=MARKET_COUNT;i++){const opt=document.createElement("option");opt.value=String(i);opt.textContent=i+" — "+marketNames[i];sel.append(opt);const row=document.createElement("div");row.className="adminSection";const title=document.createElement("b");title.textContent="Market "+i;const name=document.createElement("input");name.id="marketName"+i;name.value=marketNames[i];name.placeholder="Market name";const val=document.createElement("input");val.id="marketValue"+i;val.value=marketValues[i]||"";val.placeholder="Box text / number";row.append(title,name,val);box.append(row)}};
+window.renderAdminMarkets=async()=>{
+  if(!isAdmin)return;
+
+  defaults();
+
+  const box=$("adminMarkets");
+  box.innerHTML="";
+
+  const sel=$("adminMarketSelect");
+  sel.innerHTML="";
+
+  const chartSel=$("chartAdminMarket");
+  if(chartSel) chartSel.innerHTML="";
+
+  for(let i=1;i<=MARKET_COUNT;i++){
+
+    const opt=document.createElement("option");
+    opt.value=String(i);
+    opt.textContent=i+" — "+marketNames[i];
+    sel.append(opt);
+
+    if(chartSel){
+      const chartOpt=document.createElement("option");
+      chartOpt.value=String(i);
+      chartOpt.textContent=i+" — "+marketNames[i];
+      chartSel.append(chartOpt);
+    }
+
+    const row=document.createElement("div");
+    row.className="adminSection";
+
+    const title=document.createElement("b");
+    title.textContent="Market "+i;
+
+    const name=document.createElement("input");
+    name.id="marketName"+i;
+    name.value=marketNames[i];
+    name.placeholder="Market name";
+
+    const val=document.createElement("input");
+    val.id="marketValue"+i;
+    val.value=marketValues[i]||"";
+    val.placeholder="Box text / number";
+
+    row.append(title,name,val);
+    box.append(row);
+  }
+};
 window.saveAllMarketNames = async () => {
   if (!isAdmin) return alert("फक्त Admin.");
 
@@ -756,7 +2067,96 @@ window.sendBroadcastNotification = async () => {
 };
 
 window.loadAdminPayments=async()=>{if(!isAdmin)return;const box=$("adminPayments");box.textContent="Loading...";try{const s=await getDocs(collection(db,"payments"));box.innerHTML="";if(s.empty){box.textContent="Payment History नाही.";return}const arr=[];s.forEach(d=>arr.push(d.data()));arr.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));arr.forEach(x=>{const c=document.createElement("div");c.className="request";c.textContent="₹"+money(x.amount)+" | "+(x.userName||x.username||x.userEmail||x.userId||"")+" | "+(x.marketName||"")+" | "+(x.itemName||"")+" | "+(x.status||"");box.append(c)})}catch(e){box.textContent=failText(e)}};
+// PANEL CHART ADMIN - SEVEN DAYS
 
+function renderPanelChartAdminDays(){
+
+  const box=$("chartAdminDays");
+  if(!box)return;
+
+  box.innerHTML="";
+
+  const days=["Mon.","Tue.","Wed.","Thu.","Fri.","Sat.","Sun."];
+
+  days.forEach((day,i)=>{
+
+    const row=document.createElement("div");
+    row.className="adminSection";
+
+    const title=document.createElement("b");
+    title.textContent=day;
+
+    const value=document.createElement("input");
+    value.type="text";
+    value.id="chartDayValue"+i;
+    value.placeholder="नंबर / मजकूर भरा";
+
+    const color=document.createElement("select");
+    color.id="chartDayColor"+i;
+
+    const black=document.createElement("option");
+    black.value="black";
+    black.textContent="काळा रंग";
+
+    const red=document.createElement("option");
+    red.value="red";
+    red.textContent="लाल रंग";
+
+    color.append(black,red);
+
+    row.append(title,value,color);
+    box.append(row);
+  });
+}
+
+const chartDateInput=$("chartStartDate");
+
+if(chartDateInput){
+  chartDateInput.addEventListener("change",renderPanelChartAdminDays);
+}
+window.savePanelChart=async function(){
+
+  if(!isAdmin)return alert("फक्त Admin.");
+
+  clearMsg("chartAdminMsg","chartAdminErr");
+
+  const marketId=$("chartAdminMarket").value;
+  const startDate=$("chartStartDate").value;
+
+  if(!marketId)return err("chartAdminErr","Market निवडा.");
+  if(!startDate)return err("chartAdminErr","आठवड्याची तारीख निवडा.");
+
+  const days=[];
+
+  for(let i=0;i<7;i++){
+    days.push({
+      value:$("chartDayValue"+i).value.trim(),
+      color:$("chartDayColor"+i).value
+    });
+  }
+
+  if(!days.some(d=>d.value))
+    return err("chartAdminErr","किमान एक नंबर किंवा मजकूर भरा.");
+
+  try{
+    const dateKey=startDate.replaceAll("-","");
+    const chartRef=doc(db,"panelCharts",marketId+"_"+dateKey);
+
+    await setDoc(chartRef,{
+      marketId:marketId,
+      startDate:startDate,
+      days:days,
+      updatedAt:serverTimestamp()
+    },{merge:true});
+
+    msg("chartAdminMsg","Panel Chart यशस्वीपणे सेव्ह झाला. 👍");
+
+  }catch(e){
+    console.error("Save Panel Chart:",e);
+    err("chartAdminErr","सेव्ह करताना अडचण: "+failText(e));
+  }
+};
+// END PANEL CHART ADMIN
 window.savePageNames=async()=>{
   if(!isAdmin)return alert("फक्त Admin.");
   clearMsg("pageNamesMsg","pageNamesErr");
@@ -796,7 +2196,294 @@ async function loadPageNames(){
     console.error("Load Page Names:",e);
   }
 }
+async function loadMyProfile(){
+  if(!currentUser) return;
 
+  try{
+    const s = await getDoc(doc(db,"users",currentUser.uid));
+
+    if(!s.exists()){
+      throw new Error("User Profile सापडला नाही.");
+    }
+
+    const d = s.data();
+
+    $("profileName").textContent = d.name || "माहिती उपलब्ध नाही";
+    $("profileMobile").textContent = d.mobile || "माहिती उपलब्ध नाही";
+    $("profileUsername").textContent = d.username || "माहिती उपलब्ध नाही";
+    $("profileUID").textContent = currentUser.uid;
+    $("profileBalance").textContent = money(d.wallet || 0);
+
+  }catch(e){
+    console.error("Load My Profile:",e);
+    alert("Profile माहिती मिळाली नाही: "+failText(e));
+  }
+}
+// MY BANK DETAILS - SAVE AND LOAD
+
+async function loadMyBankDetails(){
+  if(!currentUser) return;
+
+  const msg = $("bankDetailsMsg");
+  const err = $("bankDetailsErr");
+
+  if(msg) msg.textContent = "";
+  if(err) err.textContent = "";
+
+  try{
+    const s = await getDoc(
+      doc(db,"bankDetails",currentUser.uid)
+    );
+
+    if(!s.exists()) return;
+
+    const d = s.data();
+
+    $("bankHolderName").value = d.holderName || "";
+    $("bankName").value = d.bankName || "";
+    $("bankAccountNumber").value = d.accountNumber || "";
+    $("bankIFSC").value = d.ifsc || "";
+    $("bankBranch").value = d.branch || "";
+
+  }catch(e){
+    console.error("Load Bank Details:",e);
+    if(err) err.textContent =
+      "बँकेची माहिती मिळाली नाही: " + failText(e);
+  }
+}
+
+
+window.saveMyBankDetails = async function(){
+  clearMsg("bankDetailsMsg","bankDetailsErr");
+
+  if(!currentUser){
+    alert("आधी User Login करा.");
+    return;
+  }
+
+  const holderName = $("bankHolderName").value.trim();
+  const bankName = $("bankName").value.trim();
+  const accountNumber = $("bankAccountNumber").value.trim();
+  const ifsc = $("bankIFSC").value.trim().toUpperCase();
+  const branch = $("bankBranch").value.trim();
+
+  if(!holderName || !bankName || !accountNumber || !ifsc || !branch){
+    err("bankDetailsErr","कृपया सर्व माहिती भरा.");
+    return;
+  }
+
+  if(!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(ifsc)){
+    err("bankDetailsErr","कृपया योग्य IFSC Code भरा.");
+    return;
+  }
+
+  if(!/^[0-9]{6,20}$/.test(accountNumber)){
+    err("bankDetailsErr","खाते क्रमांक योग्य भरा.");
+    return;
+  }
+
+  try{
+    await setDoc(
+      doc(db,"bankDetails",currentUser.uid),
+      {
+        userId: currentUser.uid,
+        holderName: holderName,
+        bankName: bankName,
+        accountNumber: accountNumber,
+        ifsc: ifsc,
+        branch: branch,
+        updatedAt: serverTimestamp()
+      }
+    );
+
+    msg(
+      "bankDetailsMsg",
+      "बँकेची माहिती यशस्वीपणे सेव्ह झाली."
+    );
+
+  }catch(e){
+    console.error("Save Bank Details:",e);
+
+    err(
+      "bankDetailsErr",
+      "माहिती सेव्ह झाली नाही: " + failText(e)
+    );
+  }
+};
+
+// END MY BANK DETAILS
+// WINNER HISTORY FUNCTIONS
+
+function fillWinnerMarkets() {
+  const select = $("winnerMarket");
+  if (!select) return;
+
+  select.innerHTML = "";
+
+  for (let i = 1; i <= MARKET_COUNT; i++) {
+    const option = document.createElement("option");
+    option.value = String(i);
+    option.textContent = marketNames[i] || ("Market " + i);
+    select.append(option);
+  }
+}
+
+$("winnerMarket")?.addEventListener(
+  "focus", fillWinnerMarkets
+);
+
+window.saveWinnerRecord = async () => {
+  if (!currentUser || !isAdmin) {
+    return alert("फक्त Admin.");
+  }
+
+  clearMsg("winnerMsg", "winnerErr");
+
+  const userId = $("winnerUserId").value.trim();
+  const marketId = $("winnerMarket").value;
+  const gameType = $("winnerGameType").value;
+  const number = $("winnerNumber").value.trim();
+  const amount = Number($("winnerAmount").value);
+  const paymentStatus = $("winnerPaymentStatus").value;
+
+  if (!userId || !marketId || !number ||
+      !Number.isFinite(amount) || amount <= 0) {
+    return err("winnerErr", "सर्व माहिती योग्य भरा.");
+  }
+
+  try {
+    const user = await getDoc(doc(db, "users", userId));
+
+    if (!user.exists()) {
+      return err("winnerErr", "User ID सापडला नाही.");
+    }
+
+    await addDoc(collection(db, "winnerHistory"), {
+      userId,
+      marketId,
+      marketName: marketNames[marketId] || ("Market " + marketId),
+      gameType,
+      number,
+      amount,
+      paymentStatus,
+      createdAt: serverTimestamp()
+    });
+
+    msg("winnerMsg", "Winner History सेव्ह झाली.");
+    $("winnerUserId").value = "";
+    $("winnerNumber").value = "";
+    $("winnerAmount").value = "";
+
+  } catch (e) {
+    console.error("Save Winner:", e);
+    err("winnerErr", "सेव्ह झाले नाही: " + failText(e));
+  }
+};
+async function loadMyWinnerHistory() {
+  const box = $("winnerHistoryList");
+  if (!box) return;
+
+  if (!currentUser) {
+    box.textContent = "आधी User Login करा.";
+    return;
+  }
+
+  const uid = currentUser.uid;
+  box.textContent = "Winner History Loading...";
+
+  try {
+    const q = query(
+      collection(db, "winnerHistory"),
+      where("userId", "==", uid)
+    );
+
+    const snapshot = await getDocs(q);
+
+    if (currentUser?.uid !== uid) return;
+
+    box.innerHTML = "";
+
+    if (snapshot.empty) {
+      box.textContent = "अजून Winner History नाही.";
+      return;
+    }
+
+    const records = [];
+    snapshot.forEach(d => records.push(d.data()));
+
+    records.sort((a, b) =>
+      (b.createdAt?.seconds || 0) -
+      (a.createdAt?.seconds || 0)
+    );
+
+    records.forEach(x => {
+      const card = document.createElement("div");
+      card.className = "request";
+
+      card.textContent =
+        "🏆 " + (x.marketName || "") +
+        " | " + (x.gameType || "") +
+        " | Number: " + (x.number || "") +
+        " | Amount: ₹" + money(x.amount || 0) +
+      " | Status: Winner";
+
+      box.append(card);
+    });
+
+  } catch (e) {
+    console.error("Load Winner History:", e);
+    box.textContent = "Winner History मिळाली नाही: " + failText(e);
+  }
+}
+// END WINNER HISTORY FUNCTIONS
+// MAIN MENU FUNCTIONS
+
+window.toggleMainMenu = () => {
+  $("mainMenu")?.classList.toggle("show");
+};
+
+
+window.menuGo = (id) => {
+  $("mainMenu")?.classList.remove("show");
+
+  if (!$(id)) {
+    alert("हा विभाग पुढील टप्प्यात तयार करू.");
+    return;
+  }       
+
+  if (id !== "page2" && !currentUser) {
+    alert("आधी User Login करा.");
+    return;
+  }
+
+  openPage(id);
+
+  if (id === "profilePage") {
+    loadMyProfile();
+  }
+
+  if (id === "bankDetailsPage") {
+    loadMyBankDetails();
+  }
+
+  if (id === "bidHistoryPage") {
+    loadMyBidHistory();
+  }
+
+  if (id === "withdrawHistoryPage") {
+    loadMyWithdrawalHistory();
+  }
+
+  if (id === "rechargeHistoryPage") {
+    loadMyRechargeHistory();
+  }
+
+    if (id === "winnerHistoryPage") {
+    loadMyWinnerHistory();
+  }
+};
+
+// END MAIN MENU FUNCTIONS
 </script>
 </body>
 </html>  
