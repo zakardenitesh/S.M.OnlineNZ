@@ -525,6 +525,9 @@ input,select,textarea{width:100%;border:1px solid #d5d0c5;border-radius:11px;pad
   <h2>Wallet & Funds</h2><div class="balance">Wallet Balance: ₹<span id="walletBalance">0.00</span></div>
 <div class="panel" id="rechargePanel">
   <h3>Recharge / Deposit</h3>
+  <img id="walletQR" class="hidden"
+     alt="Payment QR"
+     style="display:block;max-width:220px;width:100%;height:auto;margin:12px auto;border-radius:8px;">
 
   <p>Deposit UPI ID</p>
   <p id="walletDepositUPI"
@@ -943,6 +946,15 @@ async function loadSettings(){
       $("walletDepositUPI").textContent=
         d.depositUPI||"UPI ID उपलब्ध नाही";
     }
+    if($("walletQR")){
+  if(d.scannerPhoto){
+    $("walletQR").src=d.scannerPhoto;
+    $("walletQR").classList.remove("hidden");
+  }else{
+    $("walletQR").classList.add("hidden");
+    $("walletQR").removeAttribute("src");
+  }
+}
 
     marketNames=d.marketNames||marketNames;
     marketValues=d.marketValues||marketValues;
