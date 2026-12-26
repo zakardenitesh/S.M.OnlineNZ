@@ -115,7 +115,7 @@ input,select,textarea{width:100%;border:1px solid #d5d0c5;border-radius:11px;pad
     <p id="infoText" class="small" style="text-align:center"></p>
     <button class="full gold" onclick="showAuth('login')">User Login</button>
     <button class="full dark" onclick="showAuth('create')">User Create</button>
-    <button class="full gray" onclick="showAuth('admin')">Admin Login</button>
+    <button id="adminLoginButton" class="full gray" style="display:none" onclick="showAuth('admin')">Admin Login</button>
     <div id="authLogin" class="panel hidden">
       <h3>User Login</h3>
       <label>Username</label><input id="loginUsername" autocomplete="username" placeholder="Username">
@@ -904,7 +904,7 @@ window.showAuth=which=>{["authLogin","authCreate","authAdmin"].forEach(id=>$(id)
 window.hideAuth=()=>["authLogin","authCreate","authAdmin"].forEach(id=>$(id).classList.add("hidden"));
 window.createUser=async()=>{clearMsg("createMsg","createErr");const mobile=$("createMobile").value.trim(),username=$("createUsername").value.trim(),name=$("createName").value.trim(),password=$("createPassword").value,confirm=$("createConfirm").value;if(!mobile||!username||!name||!password||!confirm)return err("createErr","सर्व माहिती भरा.");if(!/^[a-zA-Z0-9_.-]{3,24}$/.test(username))return err("createErr","Username 3 ते 24 अक्षरे; English अक्षरे/अंक वापरा.");if(password.length<6)return err("createErr","Password किमान 6 अक्षरांचा असावा.");if(password!==confirm)return err("createErr","दोन्ही Password सारखे नाहीत.");const key=username.toLowerCase();try{const usernameRef=doc(db,"usernames",key),old=await getDoc(usernameRef);if(old.exists())return err("createErr","हा Username आधीच घेतलेला आहे.");const credential=await createUserWithEmailAndPassword(auth,usernameEmail(username),password);await setDoc(usernameRef,{uid:credential.user.uid,username:key,createdAt:serverTimestamp()});await setDoc(doc(db,"users",credential.user.uid),{uid:credential.user.uid,username:key,name,mobile,wallet:0,createdAt:serverTimestamp()},{merge:true});currentUser=credential.user;isAdmin=currentUser.uid===ADMIN_UID;await loadSettings();await loadWallet();msg("createMsg","Account तयार झाले. Login सुरू होत आहे.");setTimeout(()=>openPage("page2"),600)}catch(e){console.error(e);err("createErr",failText(e))}};
 window.userLogin=async()=>{clearMsg("loginMsg","loginErr");const username=$("loginUsername").value.trim(),password=$("loginPassword").value;if(!username||!password)return err("loginErr","Username आणि Password भरा.");try{const c=await signInWithEmailAndPassword(auth,usernameEmail(username),password);currentUser=c.user;isAdmin=currentUser.uid===ADMIN_UID;await loadSettings();await loadWallet();await loadMyRequests();msg("loginMsg","Login झाले.");setTimeout(()=>openPage("page2"),350)}catch(e){console.error(e);err("loginErr",failText(e))}};
-window.adminLogin=async()=>{clearMsg("adminMsg","adminErr");const email=$("adminEmail").value.trim(),password=$("adminPassword").value;if(!email||!password)return err("adminErr","Admin Email आणि Password भरा.");try{const c=await signInWithEmailAndPassword(auth,email,password);if(c.user.uid!==ADMIN_UID){await signOut(auth);currentUser=null;isAdmin=false;return err("adminErr","Login झाले, पण हा UID Admin UID शी जुळत नाही. Firebase Authentication → Users मधील Admin UID तपासा.")}currentUser=c.user;isAdmin=true;await loadSettings();await loadPageNames();await loadMarkets();openPage("adminPanel");await renderAdminMarkets();await renderAdminCategories();await loadAdminRequests();await loadAdminPayments();msg("adminMsg","Admin Login झाले.")}catch(e){console.error(e);err("adminErr",failText(e)+" (Code: "+(e.code||"unknown")+")")}};
+window.adminLogin=async()=>{clearMsg("adminMsg","adminErr");const email=$("adminEmail").value.trim(),password=$("adminPassword").value;if(!email||!password)return err("adminErr","Admin Email आणि Password भरा.");try{const c=await signInWithEmailAndPassword(auth,email,password);if(c.user.uid!==ADMIN_UID){await signOut(auth);currentUser=null;isAdmin=false;return err("adminErr","Login झाले, पण हा UID Admin UID शी जुळत नाही. Firebase Authentication → Users मधील Admin UID तपासा.")}currentUser=c.user;isAdmin=true;localStorage.setItem("smAdminDevice","yes");await loadSettings();await loadPageNames();await loadMarkets();openPage("adminPanel");await renderAdminMarkets();await renderAdminCategories();await loadAdminRequests();await loadAdminPayments();msg("adminMsg","Admin Login झाले.")}catch(e){console.error(e);err("adminErr",failText(e)+" (Code: "+(e.code||"unknown")+")")}};
 window.logout=async()=>{try{await signOut(auth)}catch(e){}currentUser=null;isAdmin=false;openPage("page1");hideAuth()};
 onAuthStateChanged(auth,async user=>{currentUser=user;isAdmin=!!user&&user.uid===ADMIN_UID;if(user){await loadSettings();await loadWallet();if(isAdmin){await loadMarkets();}}});
 async function loadSettings(){
@@ -2484,6 +2484,36 @@ window.menuGo = (id) => {
 };
 
 // END MAIN MENU FUNCTIONS
+// ADMIN MOBILE IDENTIFICATION
+
+const adminButton = $("adminLoginButton");
+const adminBrand = $("brandName");
+
+if(localStorage.getItem("smAdminDevice") === "yes"){
+  adminButton.style.display = "block";
+}
+
+let adminTapCount = 0;
+let adminTapTimer;
+
+if(adminBrand){
+  adminBrand.addEventListener("click",()=>{
+    adminTapCount++;
+
+    clearTimeout(adminTapTimer);
+
+    adminTapTimer = setTimeout(()=>{
+      adminTapCount = 0;
+    },2000);
+
+    if(adminTapCount >= 5){
+      adminButton.style.display = "block";
+      adminTapCount = 0;
+    }
+  });
+}
+
+// END ADMIN MOBILE IDENTIFICATION
 </script>
 </body>
 </html>  
