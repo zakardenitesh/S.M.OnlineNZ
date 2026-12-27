@@ -535,7 +535,6 @@ input,select,textarea{width:100%;border:1px solid #d5d0c5;border-radius:11px;pad
   <label>Recharge Amount (minimum ₹200)</label>
 <input id="rechargeAmount" type="number" min="200"
        placeholder="Amount ₹">
-
 <button id="depositUPILink" type="button" class="full gold"
 onclick="
 const upi=document.getElementById('walletDepositUPI').textContent.trim();
@@ -883,7 +882,26 @@ window.loadAdminAllUsers = async () => {
 };
 function money(v){return Number(v||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})}
 function failText(e){const m={"auth/email-already-in-use":"हा Username आधीच वापरात आहे.","auth/invalid-email":"Username चुकीचा आहे.","auth/weak-password":"Password किमान 6 अक्षरांचा ठेवा.","auth/invalid-credential":"Username/Email किंवा Password चुकीचा आहे.","auth/user-not-found":"Account सापडला नाही.","auth/wrong-password":"Password चुकीचा आहे.","permission-denied":"Firebase Rules मुळे परवानगी मिळाली नाही.","auth/operation-not-allowed":"Firebase Authentication मध्ये Email/Password चालू नाही."};return m[e?.code]||e?.message||"काहीतरी चूक झाली."}
-window.openPage=id=>{document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id)?.classList.add("active");if(id==="page2")renderMarkets();if(id==="walletPage"){loadWallet();loadMyRequests()}};
+window.openPage=id=>{
+  document.querySelectorAll(".page").forEach(p=>{
+    p.classList.remove("active");
+  });
+
+  $(id)?.classList.add("active");
+
+  window.scrollTo({
+    top:0,
+    left:0,
+    behavior:"instant"
+  });
+
+  if(id==="page2")renderMarkets();
+
+  if(id==="walletPage"){
+    loadWallet();
+    loadMyRequests();
+  }
+};
 window.openFunds=(type)=>{
   openPage("walletPage");
 
