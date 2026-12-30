@@ -758,7 +758,7 @@ if ("serviceWorker" in navigator && "Notification" in window) {
     messaging = getMessaging(app);
 
     notificationRegistration =
-      navigator.serviceWorker.register("./firebase-messaging-sw.js");
+      navigator.serviceWorker.register("./firebase-messaging-🎉");
 
     onMessage(messaging, (payload) => {
       const title = payload.notification?.title || "SM.OnlineNZ";
@@ -1840,7 +1840,7 @@ window.saveAllMarketNames = async () => {
     const idToken = await currentUser.getIdToken(true);
 
     const response = await fetch(
-      "https://sm-online-nz-push.niteshzakarde.workers.dev",
+      "https://sm-online-nz-push-v2.niteshzakarde.workers.dev",
       {
         method: "POST",
         headers: {
@@ -2043,7 +2043,7 @@ window.sendBroadcastNotification = async () => {
     const idToken = await currentUser.getIdToken(true);
 
     const response = await fetch(
-      "https://sm-online-nz-push.niteshzakarde.workers.dev",
+      "https://sm-online-nz-push-v2.niteshzakarde.workers.dev",
       {
         method: "POST",
         headers: {
