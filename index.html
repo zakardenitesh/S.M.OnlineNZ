@@ -1839,6 +1839,9 @@ window.saveAllMarketNames = async () => {
 
     const idToken = await currentUser.getIdToken(true);
 
+    const eventId = "market-" + Date.now() + "-" +
+      Math.random().toString(36).slice(2);
+
     const response = await fetch(
       "https://sm-online-nz-push-v2.niteshzakarde.workers.dev",
       {
@@ -1848,7 +1851,8 @@ window.saveAllMarketNames = async () => {
           "Authorization": "Bearer " + idToken
         },
         body: JSON.stringify({
-          title: "SM.OnlineNZ",
+          type: "market_update",
+          eventId: eventId,
           body: notificationBody,
           url: location.origin + location.pathname
         })
